@@ -63,14 +63,14 @@ const DANACH = [
 ];
 
 /**
- * Pakete (Preise unverändert, Festlegung 13. November 2026). Jedes Paket in drei Blöcken: enthalten, nicht enthalten, danach.
+ * Pakete (Preise unverändert, Festlegung 13. November 2026; Starter seit 28. Dezember 2026 ohne Formular). Jedes Paket in drei Blöcken: enthalten, nicht enthalten, danach.
  * „Monatliches Reporting“ und „Prioritäts-Support“ sind gestrichen.
  */
 export const PACKAGES = [
   { id: 'starter', name: 'Starter', price: '999 €', note: 'einmalig · Endpreis gem. §19 UStG',
-    enthalten: ['Eine Seite für Ihren Betrieb (OnePager)', 'Gestaltung für Handy, Tablet und Computer', 'Terminanfrage per Formular',
+    enthalten: ['Eine Seite für Ihren Betrieb (OnePager)', 'Gestaltung für Handy, Tablet und Computer', 'Telefonnummer zum Antippen: Ihre Kunden rufen Sie direkt an',
       'Grundlagen, damit Suchmaschinen Ihre Seite finden: Titel, Beschreibung, saubere Struktur', 'Datenschutzfreundlich umgesetzt (DSGVO-orientiert)', korr('starter')],
-    nichtEnthalten: [NICHT_TEXTE, NICHT_FOTOS, NICHT_HOSTING, NICHT_BUCHUNG, NICHT_KORREKTUR],
+    nichtEnthalten: ['Terminanfrage per Formular: ab dem Paket Professional', NICHT_TEXTE, NICHT_FOTOS, NICHT_HOSTING, NICHT_BUCHUNG, NICHT_KORREKTUR],
     danach: DANACH },
   { id: 'professional', name: 'Professional', price: '1.899 €', note: 'einmalig · Endpreis gem. §19 UStG', featured: true,
     enthalten: ['Website mit bis zu 5 Unterseiten', 'Eigene Gestaltung mit Animationen', 'Terminanfrage per Formular',
@@ -122,7 +122,7 @@ export const FAQ = [
   { q: 'Wie viele Korrekturschleifen sind dabei?', a: `${korrListe}. Weitere Korrekturschleifen berechne ich nach Aufwand.` },
   { q: 'Brauche ich fertige Texte und Bilder?', a: 'Die Texte liefern Sie. Wenn Sie lieber nicht schreiben möchten, schreibe ich sie auf Wunsch gegen Aufpreis. Den Betrag nenne ich Ihnen im Angebot. Fotos sind nicht enthalten, ich vermittle Ihnen aber einen Fotografen aus meinem Netzwerk.' },
   { q: 'Was passiert nach dem Launch?', a: `${gross(zahlwort(SERVICE.nachLaunchWochen))} Wochen lang behebe ich Fehler und nehme kleine Anpassungen ohne Aufpreis vor. Danach arbeiten wir nach Absprache weiter.` },
-  { q: 'Können Kunden online Termine buchen?', a: `Eine Terminanfrage über ein Formular ist in jedem Paket dabei. Eine Online-Terminbuchung in Echtzeit binde ich über einen Buchungsdienst ein: im Premium-Paket enthalten, sonst ${SERVICE.terminbuchungPreis} einmalig. Laufende Gebühren des Dienstes zahlen Sie an den Anbieter.` },
+  { q: 'Können Kunden online Termine buchen?', a: `Eine Terminanfrage über ein Formular ist ab dem Professional-Paket dabei. Beim Starter-Paket rufen Ihre Kunden Sie direkt an. Eine Online-Terminbuchung in Echtzeit binde ich über einen Buchungsdienst ein: im Premium-Paket enthalten, sonst ${SERVICE.terminbuchungPreis} einmalig. Laufende Gebühren des Dienstes zahlen Sie an den Anbieter.` },
   { q: 'Ist SEO enthalten?', a: 'Die Grundlagen sind in jedem Paket enthalten: sinnvolle Titel und Beschreibungen und eine saubere Struktur. Im Professional-Paket arbeite ich ausführlicher daran. Welche Platzierung Ihre Seite bei Google erreicht, kann ich nicht zusagen.' },
   { q: 'Warum NP Webdesign?', a: 'Sie haben einen Ansprechpartner: mich, von der ersten Nachricht bis nach dem Launch. Es gibt einen Festpreis laut Angebot. Ich baue ohne Baukasten, und Ihre Seite kommt ohne Cookies und ohne Fremdanfragen aus, solange Sie keinen externen Dienst wie eine Online-Terminbuchung einbinden lassen.' },
 ];
