@@ -1,15 +1,14 @@
 /** Grundgerüst: GSAP, Modi, gemeinsame Hilfen (Blueprint N, Scroll-Orchestrierung). */
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { root, $, $$ } from './dom.js';
 
 gsap.registerPlugin(ScrollTrigger);
 // Adressleiste auf dem Smartphone löst kein Neuberechnen aus (Blueprint M)
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 export { gsap, ScrollTrigger };
-export const root = document.documentElement;
-export const $ = (sel, ctx = document) => ctx.querySelector(sel);
-export const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+export { root, $, $$ };
 
 /** 'desktop' | 'mobile' | 'calm' – gesetzt von /mode-init.js vor dem ersten Paint */
 export const mode = root.getAttribute('data-mode') || 'calm';

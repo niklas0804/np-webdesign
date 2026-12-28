@@ -1,5 +1,5 @@
 /** Menü-Overlay, Schalter „Ruhige Ansicht“, Lebenszeichen (Blueprint J). */
-import { $, $$, root } from './base.js';
+import { $, $$, root } from './dom.js';
 
 export function initClock() {
   const els = $$('[data-clock]');
@@ -15,7 +15,7 @@ export function initMenu(lenis) {
   const menu = $('[data-menu]');
   const openBtn = $('[data-menu-open]');
   if (!menu || !openBtn) return;
-  const inertTargets = () => [$('#main'), $('footer'), $('.frame'), $('[data-frame-bar]'), $('.skiplinks')].filter(Boolean);
+  const inertTargets = () => [$('#main'), $('footer'), $('.frame'), $('.page-head'), $('[data-frame-bar]'), $('.skiplinks')].filter(Boolean);
 
   const open = () => {
     menu.hidden = false;

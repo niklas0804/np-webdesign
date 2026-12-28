@@ -158,21 +158,22 @@ html:not([data-js]) .frame-bar { display: flex; position: static; }
 .menu-cols { display: grid; gap: var(--s8); grid-template-columns: 1fr; flex: 1; }
 @media (min-width: 1024px) { .menu-cols { grid-template-columns: 1.2fr 1fr; gap: var(--s9); } }
 .menu .kicker { color: var(--glut); margin-bottom: var(--s5); }
-.menu-worlds a {
+.menu .kicker a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.menu-worlds li a {
   display: grid; grid-template-columns: 3.5ch 1fr auto; align-items: baseline; gap: var(--s4);
   padding: var(--s4) var(--s3); margin-inline: calc(var(--s3) * -1); min-height: 44px;
   text-decoration: none; border-bottom: 1px solid rgba(240, 235, 227, .14);
   transition: background var(--dur-s) var(--ease-out);
 }
 /* Einrücken per transform statt padding-left: kein Layout je Bild (Skill animation-performance) */
-.menu-worlds a > * { transition: transform var(--dur-s) var(--ease-out); }
-.menu-worlds a[aria-current='true'] { background: rgba(240, 235, 227, .06); }
-.menu-worlds a[aria-current='true'] > :not(.menu-branche) { transform: translateX(var(--s3)); }
+.menu-worlds li a > * { transition: transform var(--dur-s) var(--ease-out); }
+.menu-worlds li a[aria-current='true'] { background: rgba(240, 235, 227, .06); }
+.menu-worlds li a[aria-current='true'] > :not(.menu-branche) { transform: translateX(var(--s3)); }
 @media (hover: hover) and (pointer: fine) {
-  .menu-worlds a:hover { background: rgba(240, 235, 227, .06); }
-  .menu-worlds a:hover > :not(.menu-branche) { transform: translateX(var(--s3)); }
+  .menu-worlds li a:hover { background: rgba(240, 235, 227, .06); }
+  .menu-worlds li a:hover > :not(.menu-branche) { transform: translateX(var(--s3)); }
 }
-.menu-worlds a:active { background: rgba(240, 235, 227, .1); }
+.menu-worlds li a:active { background: rgba(240, 235, 227, .1); }
 .menu-nr { color: var(--glut); }
 .menu-name { font-size: var(--fs-h3); font-weight: 650; font-stretch: 95%; letter-spacing: -.01em; }
 .menu-branche { color: var(--asche); }
