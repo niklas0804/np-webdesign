@@ -1,8 +1,10 @@
 ---
 /** Schlichte Unterseite: Impressum und Datenschutz stehen auf jeder Unterseite einschließlich 404 (Blueprint Q2). */
 import Base from './Base.astro';
+import '../styles/frame.css';
 import '../styles/page.css';
 import Logo from '../components/Logo.astro';
+import Menu from '../components/Menu.astro';
 import PartnerBadge from '../components/PartnerBadge.astro';
 import { SITE } from '../config/site.js';
 import { TEXT } from '../config/journey.js';
@@ -18,6 +20,9 @@ const { title, description, path, noindex = false, wide = false, bare = false, j
         <a href="/#kontakt">Kontakt</a>
         <a href="/welten">Die {TEXT.zahlKlein} Welten</a>
       </nav>
+      <button class="frame-menu-btn page-menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
+        <span class="frame-menu-label">Menü</span>
+      </button>
     </div>
   </header>
   <main id="main" class={bare ? 'page-bare' : `page-main${wide ? ' wide' : ''}`} tabindex="-1">
@@ -33,4 +38,10 @@ const { title, description, path, noindex = false, wide = false, bare = false, j
       </ul>
     </div>
   </footer>
+  <Menu />
+  <script>
+    import { initClock, initMenu } from '../motion/menu.js';
+    initClock();
+    initMenu();
+  </script>
 </Base>

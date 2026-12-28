@@ -2,11 +2,19 @@
 .page-head { position: sticky; top: 0; z-index: var(--z-rahmen); background: var(--leinen); border-bottom: 1px solid var(--haarlinie); }
 .page-head-inner { max-width: var(--max); margin: 0 auto; padding: 8px var(--gutter); display: flex; justify-content: space-between; align-items: center; gap: var(--s5); min-height: 64px; }
 .page-logo { display: inline-flex; align-items: center; gap: var(--s3); min-height: 44px; text-decoration: none; }
-.page-logo svg { height: 28px; width: auto; }
+.page-logo svg { height: 28px; width: auto; max-width: none; flex-shrink: 0; }
 .page-logo span { font-weight: 700; font-stretch: 90%; letter-spacing: .01em; }
 .page-nav { display: flex; align-items: center; gap: var(--s5); flex-wrap: wrap; }
 .page-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 600; font-stretch: 95%; }
 @media (hover: hover) and (pointer: fine) { .page-nav a:hover { color: var(--orange-text); } }
+.page-menu-btn { display: none; }
+/* Handy: Kopfzeile wie auf der Startseite – Signet links, „Menü“ rechts */
+@media (max-width: 767px) {
+  .page-head-inner { min-height: 60px; flex-wrap: wrap; }
+  .page-logo { min-width: 44px; white-space: nowrap; }
+  html[data-js] .page-logo span, html[data-js] .page-nav { display: none; }
+  html[data-js] .page-menu-btn { display: grid; }
+}
 
 .page-main { max-width: 860px; margin: 0 auto; padding: var(--s9) var(--gutter) var(--s10); }
 .page-main > .kicker { margin-bottom: var(--s4); }
