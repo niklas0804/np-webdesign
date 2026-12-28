@@ -63,7 +63,7 @@ const DANACH = [
 ];
 
 /**
- * Pakete (Festlegung 13. November 2026, geändert am 28. Dezember 2026: Starter ohne Formular, Premium ab 5.000 € und ohne Redaktionssystem). Jedes Paket in drei Blöcken: enthalten, nicht enthalten, danach.
+ * Pakete (Festlegung 13. November 2026, geändert am 28. Dezember 2026: Starter ohne Formular, Professional 2.500 €, Premium ab 5.000 € und ohne Redaktionssystem). Jedes Paket in drei Blöcken: enthalten, nicht enthalten, danach.
  * „Monatliches Reporting“ und „Prioritäts-Support“ sind gestrichen.
  */
 export const PACKAGES = [
@@ -72,7 +72,7 @@ export const PACKAGES = [
       'Grundlagen, damit Suchmaschinen Ihre Seite finden: Titel, Beschreibung, saubere Struktur', 'Datenschutzfreundlich umgesetzt (DSGVO-orientiert)', korr('starter')],
     nichtEnthalten: ['Terminanfrage per Formular: ab dem Paket Professional', NICHT_TEXTE, NICHT_FOTOS, NICHT_HOSTING, NICHT_BUCHUNG, NICHT_KORREKTUR],
     danach: DANACH },
-  { id: 'professional', name: 'Professional', price: '1.899 €', note: 'einmalig · Endpreis gem. §19 UStG', featured: true,
+  { id: 'professional', name: 'Professional', price: '2.500 €', note: 'einmalig · Endpreis gem. §19 UStG', featured: true,
     enthalten: ['Website mit bis zu 5 Unterseiten', 'Eigene Gestaltung mit Animationen', 'Terminanfrage per Formular',
       'Ausführlichere Optimierung für Suchmaschinen, auf jeder Seite', 'Aufbau, der Besucher zur Anfrage führt', 'Datenschutzfreundlich umgesetzt (DSGVO-orientiert)', korr('professional')],
     nichtEnthalten: [NICHT_TEXTE, NICHT_FOTOS, NICHT_HOSTING, NICHT_BUCHUNG, NICHT_KORREKTUR],
