@@ -1,6 +1,6 @@
 # Prüfliste für die rechtliche Prüfung (np-webdesign.de, Relaunch)
 
-Stand: 13. November 2026 (Datenschutzerklärung und Prüfliste um Rückruf, Telefon, Website-Check und `np-calm`-Laufzeit ergänzt; Rest Stand 7. Oktober 2026) · Verantwortlicher: Niklas Prüfling, Einzelunternehmen, Friedrich-Ebert-Straße 60, 92421 Schwandorf
+Stand: 13. November 2026 (Datenschutzerklärung und Prüfliste um Rückruf, Telefon, Website-Check und `np-calm`-Laufzeit ergänzt; Rest Stand 7. Oktober 2026) · Verantwortlicher: Niklas Prüfling, Einzelunternehmen, Lohstraße 10a, 92421 Schwandorf
 Quelle der Texte: `src/content/impressum.html`, `src/content/datenschutz.html`, `src/components/*`, `public/api/kontakt.php`.
 Diese Liste ist keine Rechtsberatung. Sie sagt, was die Seite tut, und fragt, was geprüft werden soll.
 
