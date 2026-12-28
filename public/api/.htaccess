@@ -1,4 +1,4 @@
 # Konfiguration, Beispiel und Fehlerprotokoll nie ausliefern
-<FilesMatch "^(config(\.sample)?\.php|np-config\.php|error_log)$">
+<FilesMatch "^(config(\.sample)?\.php|statistik\.php|np-config\.php|error_log)$">
   Require all denied
 </FilesMatch>

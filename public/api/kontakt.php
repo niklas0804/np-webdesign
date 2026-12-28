@@ -270,4 +270,14 @@ if (!$sent) {
     finish(false, 'mail', $json, 502);
 }
 error_log($log . ', angenommen' . ($flags ? ', Spam-Verdacht' : ''));
+// Besucherzählung: nur dass ein Formular abgeschickt wurde und welches, nie ein Inhalt. Läuft nach der Antwort.
+if (!$flags) {
+    require_once __DIR__ . '/statistik.php';
+    if (np_statistik_erlaubt()) {
+        register_shutdown_function(static function () use ($callback): void {
+            np_statistik_antwort_abschliessen();
+            np_statistik_senden(['ca' => 1, 'e_c' => 'Kontakt', 'e_a' => $callback ? 'Rückruf' : 'Anfrage', 'url' => 'https://' . np_statistik_ziel()['host'] . '/']);
+        });
+    }
+}
 finish(true, 'ok', $json);

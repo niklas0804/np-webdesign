@@ -36,10 +36,11 @@ const jsonLd = [
 
   <h2>Umsetzung</h2>
   <ul>
-    <li>Statische Seite mit Astro, ohne Baukasten und ohne Datenbank.</li>
+    <li>Statische Seite mit Astro, ohne Baukasten. Die Seiten selbst brauchen keine Datenbank.</li>
     <li>Bewegung mit GSAP und weichem Scrollen nur am Desktop, und nur dort, wo sie etwas erklärt.</li>
     <li>Alle Schriften und Bilder liegen auf dem eigenen Server. Eine strenge Inhaltsrichtlinie (CSP) verbietet fremde Quellen.</li>
     <li>Das Kontaktformular schickt die Nachricht über meinen eigenen Mailserver. Spamschutz ohne Zusatzdienst: ein verstecktes Feld, eine Zeitprüfung und eine Mengenbegrenzung.</li>
+    <li>Besuche zählt Matomo auf meinem eigenen Webspace, ohne Skript und ohne Cookie im Browser des Besuchers.</li>
     <li>Preise, Fristen und Telefonnummer stehen an genau einer Stelle im Code. Jeder Text bezieht sie von dort.</li>
     <li>Jede Änderung prüfen automatische Tests: Seitenprüfung, Barrierefreiheit (axe) und Übergänge.</li>
   </ul>
@@ -59,7 +60,7 @@ const jsonLd = [
   <ul>
     {MESSWERTE.nichtGemessen.map((t) => <li>{t}</li>)}
   </ul>
-  <p>Ob diese Website mir Anfragen bringt, weiß ich noch nicht. Besucherzahlen erhebe ich bewusst nicht.</p>
+  <p>Ob diese Website mir Anfragen bringt, weiß ich noch nicht. Die Besuche zähle ich auf meinem eigenen Server, ohne Cookies. Wie das geht, steht in der <a class="link" href="/datenschutz#statistik">Datenschutzerklärung</a>.</p>
 
   <p class="seal"><a class="link" href="/#kontakt">Zum Kontakt</a> · <a class="link" href="/leistungen">Leistungen und Preise</a> · <a class="link" href="/">Zur Startseite</a></p>
 </Page>

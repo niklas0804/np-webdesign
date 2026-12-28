@@ -21,11 +21,13 @@ ErrorDocument 404 /404.html
   # Kommt eine Welt zurück (journey.js, built: true), die Zeile der Branche hier entfernen.
   RewriteRule ^branchenloesungen/(baeckerei|kfz-werkstatt|physiotherapie|gastronomie-hotel)/?$ / [R=302,L]
 
-  # Saubere Adressen: /leistungen liefert leistungen.html
+  # Seiten laufen über api/seite.php: Sie liefert die gebaute HTML-Datei aus (/leistungen → leistungen.html) und zählt den Aufruf
+  # auf dem Server (api/statistik.php). Ohne Zählung: die erste Regel entfernen und in der zweiten „$1.html“ als Ziel eintragen.
+  RewriteRule ^$ api/seite.php [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME}.html -f
-  RewriteRule ^(.+?)/?$ $1.html [L]
+  RewriteRule ^(.+?)/?$ api/seite.php [L]
 
   # Dateien mit Hash im Namen dürfen ein Jahr im Cache bleiben
   RewriteRule ^_astro/ - [E=NP_HASHED:1]

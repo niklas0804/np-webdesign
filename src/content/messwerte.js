@@ -23,6 +23,6 @@ export const MESSWERTE = {
   nichtGemessen: [
     'Echte Geräte, Safari und Firefox: Ich habe nur mit einem Chromium-Browser geprüft.',
     'Bedienung mit Screenreader (VoiceOver, NVDA): steht noch aus.',
-    'Besucherzahlen und Anfragen: Ich erhebe sie nicht und kann deshalb keine Wirkung belegen.',
+    'Besucherzahlen und Anfragen: Die Zählung hat gerade erst begonnen, eine Wirkung kann ich noch nicht belegen.',
   ],
 };
