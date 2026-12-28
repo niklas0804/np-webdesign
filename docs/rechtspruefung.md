@@ -4,6 +4,32 @@ Stand: 13. November 2026 (Datenschutzerklärung und Prüfliste um Rückruf, Tele
 Quelle der Texte: `src/content/impressum.html`, `src/content/datenschutz.html`, `src/components/*`, `public/api/kontakt.php`.
 Diese Liste ist keine Rechtsberatung. Sie sagt, was die Seite tut, und fragt, was geprüft werden soll.
 
+## 0. Ergebnis der Prüfung vom 28. Dezember 2026
+
+Geprüft von Claude anhand der genannten Quellen, nicht von einem Anwalt. Die Abschnitte darunter sind der ältere Fragenkatalog; wo sie abweichen, gilt dieser Abschnitt.
+
+| Punkt | Ergebnis | Quelle |
+| --- | --- | --- |
+| Speicherdauer Logfiles | bis zu 7 Tage, eingetragen | [Hostinger-Hilfe](https://www.hostinger.com/support/?p=25412) (geändert 7. Dezember 2026) |
+| Vertragspartner Hostinger | Die Nutzungsbedingungen nennen für EU-Kunden Hostinger International Ltd. (Zypern), die Rechnung HOSTINGER operations, UAB. Der Text nennt beide. | [Nutzungsbedingungen](https://hostinger.com/legal/universal-terms-of-service-agreement), [DPA](https://hostinger.com/legal/dpa) |
+| Auftragsverarbeitung Hostinger | Das DPA ist durch Verweis Teil der Nutzungsbedingungen, eine eigene Unterschrift ist nicht vorgesehen. Unterauftragnehmer in Anhang 3, Standardvertragsklauseln in Abschnitt 9. | [DPA](https://hostinger.com/legal/dpa) (Stand 27. November 2026) |
+| Auftragsverarbeitung IONOS | seit 19. Juli 2022 Teil der AGB, bei älteren Verträgen im Kundenkonto abschließen | [IONOS-Hilfe](https://www.ionos.de/hilfe/index.php?id=3212) |
+| Impressum | Name, Anschrift, E-Mail und Telefon vorhanden; eine vorhandene USt-IdNr. ist Pflicht und wurde ergänzt. Eine Wirtschafts-Identifikationsnummer ebenso, sobald sie zugeteilt ist. Die Steuernummer gehört nicht hinein. | [§ 5 DDG](https://www.gesetze-im-internet.de/ddg/__5.html), [IHK Regensburg](https://www.ihk.de/regensburg/fachthemen/recht/online-recht-und-datenschutz/online-recht/pflichtangaben-im-internet-impressum-1394836) |
+| Haftungsausschluss | entfernt: rechtlich nutzlos, einzelne Formulierungen wurden schon abgemahnt | [IT-Recht Kanzlei](https://www.it-recht-kanzlei.de/disclaimer-sinn-unsinn.html) (2019) |
+| Verbraucherstreitbeilegung | Hinweis bei höchstens zehn Beschäftigten nicht vorgeschrieben, bleibt freiwillig stehen. Kein Link zur OS-Plattform (abgeschaltet). | [§ 36 VSBG](https://www.gesetze-im-internet.de/vsbg/__36.html) |
+| Widerrufsbutton (seit 19. Juni 2026) | nicht nötig: Auf der Seite wird kein Vertrag geschlossen, und das Angebot richtet sich an Unternehmen (Satz auf `/leistungen` ergänzt) | [IHK Osnabrück](https://www.ihk.de/osnabrueck/recht-und-fair-play/recht/internetrecht/widerrufsbutton-ab-juni-2026-6975440) |
+| Preise | Hinweis auf § 19 UStG richtig, nie „inkl. MwSt.“ schreiben | [IHK Osnabrück](https://www.ihk.de/osnabrueck/recht-und-fair-play/recht/internetrecht/preisangaben-bei-umsatzsteuer-befreiten-kleinunternehmern-1085390) |
+| Barrierefreiheit (BFSG) | keine Pflicht: Dienstleister mit weniger als 10 Beschäftigten und höchstens 2 Mio. € Umsatz sind ausgenommen | [IHK Darmstadt](https://www.ihk.de/darmstadt/produktmarken/recht-und-fair-play/online-auftritt/barrierfreiheitsstaerkungsgesetz-6247610) |
+| Digital Omnibus (DSGVO, Cookies) | noch nicht in Kraft, DSGVO und § 25 TDDDG gelten unverändert | [Stand 22. Dezember 2026](https://sp-unternehmerforum.de/digital-omnibus-ki-gesetz-aenderungen/) |
+| Datenschutzerklärung | Widerspruchsrecht hervorgehoben (Art. 21 Abs. 4 DSGVO), Hinweis zur Bereitstellungspflicht und zu automatisierten Entscheidungen (Art. 13 Abs. 2 lit. e und f) und Telefonnummer ergänzt | DSGVO |
+| Aussage „ohne Cookies und Fremdanfragen“ (FAQ) | galt nicht für das Premium-Paket mit externem Buchungsdienst, eingeschränkt | `src/config/site.js` |
+
+**Restrisiko:**
+- Namen: Die Registersuche beim DPMA und EUIPO ersetzt auch bei leerem Ergebnis keine Ähnlichkeitsprüfung.
+- Drittlandübermittlung über Hostinger: Der Text gibt Hostingers Zusagen wieder; ob sie im Einzelfall genügen, ist nicht geprüft.
+- Zusagen mit fester Frist („innerhalb von 2 Werktagen“, „spätestens am nächsten Werktag“, „innerhalb einer Woche“) müssen eingehalten werden, sonst sind sie irreführende Werbung.
+- Werbung für Kanzleien, Physiotherapie und Coaching: Die Texte richten sich an Betriebe als Kunden; für deren eigene Websites gilt zusätzlich ihr Berufsrecht.
+
 ## 1. Was die Seite technisch tut (Grundlage der Prüfung)
 
 | Vorgang | Daten | Empfänger | Stand |
@@ -107,9 +133,9 @@ In `public/.htaccess` hinterlegt (noch nicht auf dem Server getestet): HTTPS erz
 
 ## 10. Offene Platzhalter und Entscheidungen vor dem Livegang
 
-- [ ] Speicherdauer Logfiles (Hostinger-Support fragen).
+- [x] Speicherdauer Logfiles: bis zu 7 Tage (28. Dezember 2026).
 - [ ] Markenrecherche der Studiennamen (Niklas).
-- [ ] Ergebnis dieser Prüfung einarbeiten und Datenschutzerklärung neu datieren.
+- [x] Ergebnis der Prüfung vom 28. Dezember 2026 eingearbeitet, Datenschutzerklärung neu datiert.
 
 ## Fragen an den Prüfer (kurz)
 

@@ -10,15 +10,15 @@ Stand: 23. November 2026 (Phase 3 des Arbeitsauftrags „Vertrauen, Leistungen, 
 - [ ] PHP-Version auf dem Server mindestens 8.0 prüfen.
 
 ## 2. Vor dem Livegang (Pflicht)
-- [ ] **Logfile-Speicherdauer:** In `src/content/datenschutz.html` steht ein sichtbarer Platzhalter. Hostinger-Support fragen und eintragen. Das ist der einzige sichtbare `[PLATZHALTER]` auf der gebauten Seite.
 - [ ] **Platzhalter-Inventur:** `npm run build` listet am Ende jeden sichtbaren `[PLATZHALTER]` in `dist/`. `npm run check:platzhalter` bricht ab, solange einer offen ist (für die Freigabe vor dem Livegang).
-- [ ] **AGB angleichen:** Korrekturschleifen (Starter 2, Professional 3, Premium 3; weitere nach Aufwand) und zwei Wochen Fehlerbehebung nach dem Start ohne Aufpreis müssen zu den AGB passen.
+- [ ] **AGB freigeben:** Neuer Entwurf vom 28. Dezember 2026 liegt in den Projektdateien (`recht/AGB_NP-Webdesign_Entwurf_2026-12-28.docx`), nicht im Repository. Lesen, dann jedem Angebot beilegen. Auch die Angebotsvorlage anpassen: Sie nennt noch 2 Korrekturschleifen und 1.799 € für fünf Unterseiten (Website: 3 und 1.899 €).
 - [ ] **Texte prüfen und freigeben:** Über mich (Text von dir, nur sprachlich geglättet), Leistungen („Enthalten · Nicht enthalten · Danach“ in Alltagssprache), FAQ, Fallstudie 00. Niemand außer dir kann prüfen, ob alles stimmt.
 - [ ] **Rückruf-Formular live testen** (Mail kommt als „Rückrufbitte über np-webdesign.de“ an) und **Autofill-Test** für das neue Feld „Ihre jetzige Website“ in Safari, Chrome und Firefox (Mail darf nicht als Spam-Verdacht markiert sein).
 - [ ] **`.htaccess` auf dem echten Hostinger-Server testen:** HTTPS, HSTS, saubere Adressen (`/leistungen`), Sicherheits-Header, 404-Seite, `/api/kontakt.php`.
 - [ ] **Cookie- und Speicherprüfung live** mit dem Web-Inspektor (Reiter „Speicher“ und „Netzwerk“) auf Start, `/welten` und `/datenschutz`. Befund lokal: keine Cookies, nur `np-calm` nach Klick auf „Ruhige Ansicht“, keine Fremd-Requests; der Live-Server ist nicht geprüft.
 - [ ] **Markenrecherche** für die Studiennamen (Halmberg, Messingstuhl, Wittgenfeld Bau, Haas & Sternfeld, Chromwerk, Jana Ahrens, TORQUEL) und für „NP Webdesign“. Namen bleiben bis dahin.
-- [ ] **Rechtsprüfung** mit `docs/rechtspruefung.md` (inklusive Branchenseiten Kanzlei, Oldtimer-Werkstatt, Physiotherapie, Gastronomie/Hotel).
+- [ ] **Rechtstexte:** am 28. Dezember 2026 von Claude gegen aktuelle Quellen geprüft (Ergebnis in `docs/rechtspruefung.md`). Das ist keine anwaltliche Prüfung; ob eine folgt, entscheidet Niklas.
+- [ ] **IONOS:** Falls der Postfach-Vertrag vor dem 19. Juli 2022 geschlossen wurde, die Vereinbarung zur Auftragsverarbeitung im Kundenkonto abschließen (Mein Konto → Datenschutz & Privatsphäre). Bei neueren Verträgen ist sie Teil der AGB.
 - [ ] **Werbeaussagen der Branchenseiten:** Kanzlei/Steuerberater (Berufsrecht), Physio (Heilmittelwerbung, Gesundheitsdaten bei echter Buchung) und Gastro/Hotel (Preisangaben, Allergene) prüfen lassen.
 - [ ] **GitHub Pages abschalten** (Repository-Einstellungen → Pages), damit nichts Halbes veröffentlicht wird.
 
@@ -44,6 +44,8 @@ Stand: 23. November 2026 (Phase 3 des Arbeitsauftrags „Vertrauen, Leistungen, 
 - **Bei jeder Änderung neu prüfen:** Cookies, Speicher, Fremd-Requests (Vorschlag: Prüfskript `tools/inventur.cjs`, optional automatisch nach jedem Deploy).
 
 ## Erledigt
+- [x] Speicherdauer der Logfiles eingetragen: bis zu 7 Tage laut Hostinger-Hilfe (28. Dezember 2026). Kein sichtbarer `[PLATZHALTER]` mehr aus der Datenschutzerklärung.
+- [x] Impressum: USt-IdNr. ergänzt (Pflicht nach § 5 Abs. 1 Nr. 6 DDG, sobald vorhanden), Haftungsausschluss und Urheberrechtstext entfernt (28. Dezember 2026).
 - [x] Welt 01: Laib-Zeichnung durch Foto-Platzhalter ersetzt (9. Oktober 2026).
 - [x] Name Welt 07 bleibt TORQUEL (9. Oktober 2026).
 - [x] Demo-Code der Welten 02, 03 und 06 liegt nicht vor, die Welten bleiben Entwürfe nach der Blueprint (9. Oktober 2026).
