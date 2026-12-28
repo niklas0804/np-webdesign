@@ -41,7 +41,7 @@ Statische Astro-Seite (Astro 7, GSAP 3.15 mit ScrollTrigger, Lenis nur Desktop),
 - Nichts auf `main` ohne ausdrückliches Okay von Niklas.
 
 ## 8. Offen
-Die gepflegte Liste für Niklas steht in `docs/offen-niklas.md`. Wichtigste Punkte: Logfile-Speicherdauer bei Hostinger (Platzhalter in `datenschutz.html`), Porträtfoto, Fotos laut Fotoliste, Markenrecherche, Rechtsprüfung, Tests auf echten Geräten, VoiceOver, `.htaccess` und Mailversand auf dem Live-Server, AGB an Korrekturschleifen (2/3/3) und zwei Wochen Betreuung angleichen. Orange ist entschieden: überall `--np-orange` `#CE5D17`.
+Die gepflegte Liste für Niklas steht in `docs/offen-niklas.md`. Wichtigste Punkte: Porträtfoto, Fotos laut Fotoliste, Markenrecherche, Rechtsprüfung, Tests auf echten Geräten, VoiceOver, `.htaccess` und Mailversand auf dem Live-Server, AGB-Entwurf vom 28. Dezember 2026 freigeben. Orange ist entschieden: überall `--np-orange` `#CE5D17`.
 
 ## 9. Einschränkungen (ehrlich)
 Geprüft wird nur in Headless-Chromium; keine echten Geräte, kein Safari und Firefox, keine Screenreader-Tests. Rechtstexte sind nicht anwaltlich geprüft. Die Doku `docs/BLUEPRINT.md` ist lang (1.493 Zeilen) und teils überholt; ihre Abschnitte B–T sind laut Kurskorrektur „in diesem Sinn zu lesen“.
