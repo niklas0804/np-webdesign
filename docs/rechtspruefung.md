@@ -134,7 +134,7 @@ In `public/.htaccess` hinterlegt (noch nicht auf dem Server getestet): HTTPS erz
 ## 10. Offene Platzhalter und Entscheidungen vor dem Livegang
 
 - [x] Speicherdauer Logfiles: bis zu 7 Tage (28. Dezember 2026).
-- [ ] Markenrecherche der Studiennamen (Niklas).
+- [x] Registersuche der Studiennamen am 28. Dezember 2026: sichtbare Namen unauffällig (Bericht in den Projektdateien).
 - [x] Ergebnis der Prüfung vom 28. Dezember 2026 eingearbeitet, Datenschutzerklärung neu datiert.
 
 ## Fragen an den Prüfer (kurz)
