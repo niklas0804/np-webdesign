@@ -35,6 +35,9 @@
 .page-main .index-list a { display: inline-block; padding: var(--s2) 0; text-decoration: none; }
 .page-main .hbox { background: var(--sand); border: 1px solid var(--haarlinie); padding: var(--s5); margin: var(--s5) 0; }
 .page-main .hbox p { margin: 0; }
+.stat-wahl form { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s4); }
+.page-main .stat-wahl .stat-antwort { display: none; margin-top: var(--s4); scroll-margin-top: 50vh; }
+.page-main .stat-wahl .stat-antwort:target { display: block; }
 .page-main .seal { margin-top: var(--s9); padding-top: var(--s6); border-top: 1px solid var(--haarlinie); }
 .page-main .seal p, .page-main .seal a { font-size: var(--fs-small); }
 

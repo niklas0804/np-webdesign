@@ -77,7 +77,7 @@ Das Finale (`src/components/Finale.astro`, `src/motion/finale.js`, `src/styles/f
 - `/`: **vorläufige** Startseite (Kopf, Warum, Arbeitsweise, Kontakt, FAQ). Teil C ersetzt sie durch die neue Startseite.
 - Übergänge: Bühne unter den Welten, Staffelstab als Abbild eines echten Elements der alten Welt, Landung auf dem Gegenstück der neuen Welt (neun Übergänge, drei neu: Stempel → rote Linie, Messkreise mit Laser, Fenster → Werkplan).
 - Entfernt: NP Labor (Welt 10), Zwischenspiele auf `/welten`, Übergänge `ausziehen` und `rohbau`. „Über mich“ ist seit 13. November 2026 wieder an (ohne Bild, bis `SITE_FLAGS.portrait` eingeschaltet wird); das Porträt liegt geparkt in `assets-parked/ueber-mich/` und wird nicht ausgeliefert.
-- Noch offen: Teil C (neue Startseite), Teil D (Abnahme, Übergabe), Einwilligungsbanner mit Matomo (erst nach rechtlicher Klärung), Prüfung von Impressum und Datenschutz durch eine fachkundige Stelle, 21 Fotos (`docs/fotoliste.md`).
+- Noch offen: Teil C (neue Startseite), Teil D (Abnahme, Übergabe), Matomo einrichten (`docs/statistik.md`), Prüfung von Impressum und Datenschutz durch eine fachkundige Stelle, 21 Fotos (`docs/fotoliste.md`).
 
 ## Rechtliche Prüfung
 

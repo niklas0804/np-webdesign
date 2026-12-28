@@ -24,6 +24,8 @@
 
     <li><a href="#kontakt">Kontaktformular und E-Mail</a></li>
 
+    <li><a href="#statistik">Besucherzählung mit Matomo</a></li>
+
     <li><a href="#drittdienste">Externe Dienste und Schriftarten</a></li>
 
     <li><a href="#aenderung">Änderung und Aktualisierung</a></li>
@@ -179,7 +181,7 @@
 
   <h2 id="kontakt">Kontaktformular und E-Mail</h2>
 
-  <p>Wenn Sie das Kontaktformular nutzen, werden Ihr Name, Ihre E-Mail-Adresse und Ihre Nachricht sowie die freiwilligen Angaben (Unternehmen, Telefon, Anliegen, Adresse Ihrer jetzigen Website) per HTTPS an den Server dieser Website übertragen und von dort als E-Mail an mein Postfach bei IONOS zugestellt. Die Anfrage wird nicht in einer Datenbank gespeichert, ihr Inhalt wird nicht in Server-Logs geschrieben, und es wird kein externer Formular- oder Captcha-Dienst eingesetzt. Gegen Spam dienen ein für Menschen unsichtbares Feld, eine Prüfung der Zeit zwischen Aufruf der Seite und Absenden (dazu wird der Zeitpunkt des Seitenaufrufs mit der Anfrage übertragen und nicht gespeichert), eine Prüfung auf auffällig viele Links sowie eine Begrenzung der Gesamtzahl der Anfragen pro Stunde (gezählt werden nur die Zeitpunkte der Anfragen ohne jeden Personenbezug, in einer Datei auf dem Server). Anfragen mit Spam-Verdacht werden nicht verworfen, sondern zugestellt und im Betreff markiert; nur wenn alle drei Prüfungen anschlagen, wird eine Anfrage nicht weitergeleitet. Dabei werden weder IP-Adressen noch Inhalte gespeichert.</p>
+  <p>Wenn Sie das Kontaktformular nutzen, werden Ihr Name, Ihre E-Mail-Adresse und Ihre Nachricht sowie die freiwilligen Angaben (Unternehmen, Telefon, Anliegen, Adresse Ihrer jetzigen Website) per HTTPS an den Server dieser Website übertragen und von dort als E-Mail an mein Postfach bei IONOS zugestellt. Der Inhalt der Anfrage wird nicht in einer Datenbank gespeichert und nicht in Server-Logs geschrieben, und es wird kein externer Formular- oder Captcha-Dienst eingesetzt. Gegen Spam dienen ein für Menschen unsichtbares Feld, eine Prüfung der Zeit zwischen Aufruf der Seite und Absenden (dazu wird der Zeitpunkt des Seitenaufrufs mit der Anfrage übertragen und nicht gespeichert), eine Prüfung auf auffällig viele Links sowie eine Begrenzung der Gesamtzahl der Anfragen pro Stunde (gezählt werden nur die Zeitpunkte der Anfragen ohne jeden Personenbezug, in einer Datei auf dem Server). Anfragen mit Spam-Verdacht werden nicht verworfen, sondern zugestellt und im Betreff markiert; nur wenn alle drei Prüfungen anschlagen, wird eine Anfrage nicht weitergeleitet. Dabei werden weder IP-Adressen noch Inhalte gespeichert.</p>
 
   <p>Rückruf: Daneben gibt es ein kurzes Rückruf-Formular. Dafür übertragen Sie Ihren Namen und Ihre Telefonnummer sowie freiwillig, wann es Ihnen passt. Diese Angaben gehen auf demselben Weg und mit denselben Schutzmaßnahmen wie eine Anfrage als E-Mail an mein Postfach; ich rufe Sie nur dafür an und, falls ich Sie nicht erreiche, später noch einmal.</p>
 
@@ -205,9 +207,46 @@
 
  
 
+  <h2 id="statistik">Besucherzählung mit Matomo</h2>
+
+  <p>Ich zähle, wie oft die Seiten dieser Website aufgerufen werden. Dafür nutze ich das Programm Matomo. Es läuft unter statistik.np-webdesign.de auf meinem eigenen Webspace bei Hostinger. Die Zahlen gebe ich nicht weiter und führe sie nicht mit anderen Daten zusammen.</p>
+
+  <p>Gezählt wird auf dem Server, nicht in Ihrem Browser: Dafür wird kein Skript geladen, kein Cookie gesetzt und nichts aus Ihrem Gerät ausgelesen. Verwendet wird nur, was Ihr Browser beim Abruf einer Seite ohnehin mitschickt.</p>
+
+  <ul>
+
+    <li><strong>Verarbeitete Daten:</strong> aufgerufene Seite, Zeitpunkt, Domain der Website, von der Sie kommen, Kampagnenangaben in der Adresse eines Links, Browser, Betriebssystem und Gerätetyp (aus der Browserkennung), eingestellte Sprache sowie die Tatsache, dass ein Formular abgeschickt wurde (ohne Inhalt)</li>
+
+    <li><strong>IP-Adresse:</strong> Sie wird gekürzt (bei IPv4 auf die ersten zwei von vier Blöcken) und nicht an Matomo übergeben. Aus gekürzter Adresse, Browserkennung, Sprache und einem zufälligen Tagesschlüssel berechnet der Server eine Kennung, damit mehrere Aufrufe eines Tages als ein Besuch zählen. Der Schlüssel wird täglich durch einen neuen ersetzt. Danach lässt sich die Kennung Ihnen nicht mehr zuordnen.</li>
+
+    <li><strong>Zweck:</strong> Ich möchte wissen, welche Seiten gelesen werden, woher Besucher kommen und ob daraus Anfragen entstehen, um die Website zu verbessern.</li>
+
+    <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist die sparsame Messung der Nutzung meiner eigenen Website.</li>
+
+    <li><strong>Empfänger:</strong> Hostinger als Auftragsverarbeiter (siehe <a href="#hosting">Webhosting</a>)</li>
+
+    <li><strong>Speicherdauer:</strong> Die Daten zu einzelnen Besuchen werden nach 180 Tagen gelöscht. Übrig bleiben zusammengefasste Zahlen ohne Bezug zu einzelnen Besuchern.</li>
+
+  </ul>
+
+  <div class="hbox stat-wahl">
+
+    <p><strong>Widerspruch:</strong> Sie können der Zählung jederzeit widersprechen, ohne Angabe von Gründen. Dafür speichert Ihr Browser auf Ihren Wunsch ein Cookie („np-statistik“, Inhalt „aus“, Laufzeit rund 13 Monate). Es enthält keine Kennung und ist nötig, damit Ihre Wahl beachtet wird (§ 25 Abs. 2 Nr. 2 TDDDG). Löschen Sie Ihre Cookies oder wechseln Sie den Browser, widersprechen Sie bitte erneut. Sendet Ihr Browser „Do Not Track“ oder „Global Privacy Control“, werden Sie von vornherein nicht gezählt.</p>
+
+    <form method="post" action="/api/statistik-widerspruch.php">
+      <button class="btn btn-secondary" type="submit" name="statistik" value="aus">Nicht mehr zählen</button>
+      <button class="btn btn-secondary" type="submit" name="statistik" value="an">Wieder zählen</button>
+    </form>
+
+    <p class="stat-antwort" id="statistik-aus"><strong>Gespeichert.</strong> Ihre Besuche werden in diesem Browser nicht mehr gezählt.</p>
+
+    <p class="stat-antwort" id="statistik-an"><strong>Gespeichert.</strong> Ihr Widerspruch ist aufgehoben.</p>
+
+  </div>
+
   <h2 id="drittdienste">Externe Dienste und Schriftarten</h2>
   <p>Diese Website bindet keine externen Dienste ein. Schriftarten, Skripte und Bilder werden ausschließlich von dem Server ausgeliefert, auf dem diese Website liegt. Beim Aufruf der Website werden daher keine Daten an Anbieter von Schriftarten, Statistik-, Werbe-, Karten- oder Video-Diensten übertragen.</p>
-  <p>Diese Website setzt keine Cookies. Nur wenn Sie den Schalter „Ruhige Ansicht“ betätigen, speichert Ihr Browser diese Wahl lokal (localStorage, Eintrag „np-calm“), damit die Seite beim nächsten Besuch ruhig bleibt. Der Eintrag bleibt gespeichert, bis Sie ihn löschen. Das ist für den von Ihnen gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG); der Eintrag verlässt Ihren Browser nicht und lässt sich über denselben Schalter oder die Browser-Einstellungen löschen. Es findet derzeit keine Reichweitenmessung, keine Profilbildung und keine Weitergabe von Daten zu Werbezwecken statt.</p>
+  <p>Beim Besuch dieser Website werden keine Cookies gesetzt. Ein Cookie entsteht nur, wenn Sie der <a href="#statistik">Besucherzählung</a> widersprechen. Nur wenn Sie den Schalter „Ruhige Ansicht“ betätigen, speichert Ihr Browser diese Wahl lokal (localStorage, Eintrag „np-calm“), damit die Seite beim nächsten Besuch ruhig bleibt. Der Eintrag bleibt gespeichert, bis Sie ihn löschen. Das ist für den von Ihnen gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG); der Eintrag verlässt Ihren Browser nicht und lässt sich über denselben Schalter oder die Browser-Einstellungen löschen. Es findet keine Profilbildung und keine Weitergabe von Daten zu Werbezwecken statt.</p>
   <p>Links zu anderen Websites (zum Beispiel zu Hostinger oder zum Datenschutz-Generator auf dieser Seite) sind normale Verweise: Erst wenn Sie einen solchen Link anklicken, verlassen Sie diese Website, und es gelten die Datenschutzhinweise des jeweiligen Anbieters.</p>
 
   <h2 id="aenderung">Änderung und Aktualisierung</h2>

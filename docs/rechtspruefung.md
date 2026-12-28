@@ -40,8 +40,8 @@ Geprüft von Claude anhand der genannten Quellen, nicht von einem Anwalt. Die Ab
 | Telefonnummer auf der Seite (neu) | nichts, solange niemand anruft (`tel:`-Link, keine Erfassung) | Telefonanbieter beim Anruf | läuft |
 | Direkte E-Mail oder Anruf | was der Absender mitteilt | IONOS SE (Postfach), Telefonanbieter | läuft |
 | „Ruhige Ansicht“ | ein Eintrag im Browser (localStorage `np-calm`), erst nach Klick | niemand, bleibt im Browser | läuft |
-| Statistik (Matomo, eigener Server) | Seitenaufrufe, Scrolltiefe, Klicks, gekürzte IP, Besucherkennung im Cookie | eigene Installation bei Hostinger | **geplant, noch nicht gebaut** |
-| Einwilligungsbanner | Entscheidung im Browser | niemand | **geplant, noch nicht gebaut** |
+| Statistik (Matomo, eigener Webspace) | aufgerufene Seite, Zeitpunkt, Domain der verweisenden Seite, Browserkennung, Sprache, Tageskennung; keine IP-Adresse, kein Cookie, kein Skript | eigene Installation bei Hostinger | **gebaut, noch nicht live** (`docs/statistik.md`) |
+| Einwilligungsbanner | entfällt, solange die Statistik nur auf dem Server zählt | niemand | nicht vorgesehen |
 | Schriften, Skripte, Bilder, Logo, Partner-Badge | keine Übermittlung, alles vom eigenen Server | niemand | läuft |
 
 Technisch abgesichert (Prüfskript `tools/check-site.cjs`): null Anfragen an fremde Hosts, keine Cookies, kein Browser-Speicher vor einer Handlung, strikte Content-Security-Policy ohne Inline-Code.
@@ -88,14 +88,23 @@ Technisch abgesichert (Prüfskript `tools/check-site.cjs`): null Anfragen an fre
 - [ ] Der Text beschreibt nur, was die Seite tut. Keine Absätze über Dienste, die nicht laufen. Gegenprüfen nach jeder technischen Änderung (Pflegeregel).
 - [ ] Verzeichnis von Verarbeitungstätigkeiten (Art. 30 DSGVO) vorhanden? Löschkonzept? Datenschutzbeauftragter nicht nötig (Einzelunternehmer, wenige Personen)?
 
-## 4. Einwilligungsbanner und Statistik (geplant)
+## 4. Besucherzählung ohne Banner (Entscheidung Niklas, 28. Dezember 2026)
 
-Noch nicht gebaut. Bitte das Konzept bewerten, bevor es gebaut wird (Blueprint Abschnitt Q2):
-- [ ] Ist ohne Statistik kein Banner nötig, wenn nur Notwendiges gespeichert wird? (Aktueller Stand: ja, kein Banner.)
-- [ ] Matomo auf dem eigenen Server bei Hostinger, nur nach Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG): Ist das so zulässig, oder reicht eine cookielose, anonymisierte Messung ohne Einwilligung?
-- [ ] Banner-Gestaltung: „Akzeptieren“ und „Ablehnen“ gleichwertig, keine vorab gesetzten Häkchen, Widerruf jederzeit über „Datenschutz-Einstellungen“ im Footer, Speicherdauer der Entscheidung (12 Monate), Cookie-Laufzeit höchstens 6 Monate, IP-Adresse gekürzt.
-- [ ] Nachweis der Einwilligung nötig? Wie dokumentiert (nur im Browser, ohne Server-Protokoll)?
-- [ ] Matomo-Auftragsverarbeitung: gleicher Hoster, daher dieselbe Kette wie in Abschnitt 3?
+Der frühere Plan (Matomo mit Cookies und Banner) ist ersetzt: Gezählt wird auf dem Server, ohne Skript und ohne Cookie. Geprüft von Claude anhand der Quellen, nicht von einem Anwalt.
+
+| Frage | Ergebnis | Quelle |
+| --- | --- | --- |
+| Reicht „ohne Cookies“, um den Banner wegzulassen? | Nein, nicht sicher. § 25 TDDDG erfasst jedes Auslesen des Geräts, auch per Skript. Eine Ausnahme für Reichweitenmessung gibt es in Deutschland nicht. | [DSK, Orientierungshilfe digitale Dienste 1.2, November 2024](https://www.datenschutz-berlin.de/fileadmin/user_upload/pdf/publikationen/DSK/orientierungshilfen/2024_DSK-OH_Digitale-Dienste.pdf), Rz. 24 und 87 bis 90 |
+| Zählung nur auf dem Server | § 25 TDDDG greift nach verbreiteter Ansicht nicht, weil nichts gespeichert oder ausgelesen wird | [Sartoris Consulting, 2026](https://www.dsb-datenschutz.de/web-compliance/wissen-matomo-ohne-cookiebanner/), [ratgeberrecht.eu, 23. November 2026](https://www.ratgeberrecht.eu/aktuell/matomo-ohne-cookies-einwilligung/) |
+| Rechtsgrundlage nach DSGVO | berechtigtes Interesse (Art. 6 Abs. 1 lit. f), dafür Abwägung, Hinweis und Widerspruch nötig | wie oben |
+| Neue EU-Regel für Reichweitenmessung | geplant, nicht in Kraft; eine Änderung von § 25 TDDDG vor 2028 gilt als unrealistisch | [Stand nach dem Ratsmandat vom 21. Oktober 2026](https://racoonmedia.de/ratgeber/digital-omnibus-dsgvo-cookies-ratsmandat/) |
+
+**Interessenabwägung (Art. 6 Abs. 1 lit. f DSGVO):** Interesse: wissen, welche Seiten gelesen werden, woher Besucher kommen und ob Anfragen entstehen. Erforderlich: Ohne Zählung gibt es diese Zahlen nicht; verarbeitet wird nur, was der Browser ohnehin sendet. Eingriff gering: IP-Adresse gekürzt und nie an Matomo übergeben, Kennung gilt höchstens einen Tag, keine Weitergabe, keine Werbung, Löschung der Einzeldaten nach 180 Tagen, Widerspruch mit einem Klick, „Do Not Track“ und „Global Privacy Control“ werden beachtet.
+
+**Restrisiko:**
+- Der Europäische Datenschutzausschuss legt den Gerätezugriff weit aus und zählt in bestimmten Fällen schon die IP-Adresse dazu ([Leitlinien 2/2023](https://edpb.europa.eu/system/files/2024-10/edpb_guidelines_202302_technical_scope_art_53_eprivacydirective_v2_en_0.pdf), Rz. 54 und 55). Eine Behörde könnte die Zählung deshalb strenger sehen.
+- Die Tageskennung ist pseudonym, nicht anonym. Der Text der Datenschutzerklärung sagt deshalb nirgends „anonym“.
+- Die Löschfrist von 180 Tagen muss in Matomo wirklich eingestellt sein, sonst ist der Text falsch.
 
 ## 5. Hostinger-Partner-Badge und Werbung
 
@@ -140,7 +149,7 @@ In `public/.htaccess` hinterlegt (noch nicht auf dem Server getestet): HTTPS erz
 ## Fragen an den Prüfer (kurz)
 
 1. Genügt Hostingers Data Processing Addendum samt Standardvertragsklauseln für ein Webhosting mit Unterauftragnehmern in den USA, oder braucht es zusätzliche Maßnahmen?
-2. Ist die Statistik mit Matomo ohne Einwilligung vertretbar, oder bleibt der Banner Pflicht?
+2. Trägt die Zählung auf dem Server ohne Einwilligung (Abschnitt 4)?
 3. Kann die Zusage „innerhalb von 2 Werktagen“ so stehen bleiben?
 4. Ist das Hostinger-Badge ohne Kennzeichnung zulässig?
 5. Ist die Kennzeichnung der erfundenen Studien-Unternehmen ausreichend, um Verwechslungen zu vermeiden?

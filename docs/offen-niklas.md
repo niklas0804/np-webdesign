@@ -22,6 +22,8 @@ Stand: 23. November 2026 (Phase 3 des Arbeitsauftrags „Vertrauen, Leistungen, 
 - [ ] **Werbeaussagen der Branchenseiten:** Kanzlei/Steuerberater (Berufsrecht), Physio (Heilmittelwerbung, Gesundheitsdaten bei echter Buchung) und Gastro/Hotel (Preisangaben, Allergene) prüfen lassen.
 - [ ] **GitHub Pages abschalten** (Repository-Einstellungen → Pages), damit nichts Halbes veröffentlicht wird.
 
+- [ ] **Matomo einrichten**, bevor dieser Stand ausgeliefert wird (`docs/statistik.md`): Subdomain als eigene Website, Installation, Löschfrist 180 Tage, Ziele. Danach live prüfen, ob Aufrufe ankommen und zwei Geräte als zwei Besucher zählen.
+
 ## 3. Inhalte und Bilder
 - [ ] **Porträtfoto** liefern (schaltet `SITE_FLAGS.portrait` frei) und **zwei Brotfotos für Welt 01**. Bis dahin zeigen die Flächen nur „Foto folgt“, ohne Bauanleitung.
 - [ ] **Fotos:** Die sichtbaren Welten (02, 03, 04, 06, 07) brauchen keine Fotos mehr; Platzhalterflächen gibt es auf keiner öffentlichen Seite. Offen sind nur Fotos für ausgeblendete Welten (`docs/fotoliste.md`, 17 Einträge, davon zwei Brotfotos für Welt 01, die diese Welt zurückbringen).
@@ -40,7 +42,7 @@ Stand: 23. November 2026 (Phase 3 des Arbeitsauftrags „Vertrauen, Leistungen, 
 
 ## 5. Hinweise
 - **Über mich** steht ohne Bild auf der Startseite. Das Porträt liegt in `assets-parked/ueber-mich/` und geht nicht an Hostinger. Kommt das Bild (`SITE_FLAGS.portrait`): Rechte am Foto und Datenschutzerklärung neu prüfen.
-- **Kein Einwilligungsbanner nötig**, solange nichts außer `np-calm` gespeichert wird und keine Fremddienste eingebunden werden. Matomo oder andere Statistik gibt es nicht; sie bräuchten vorher ein eigenes Konzept und Rechtsprüfung.
+- **Kein Einwilligungsbanner nötig**, solange nichts außer `np-calm` gespeichert wird und keine Fremddienste eingebunden werden. Die Besucherzählung (Matomo, `docs/statistik.md`) läuft nur auf dem Server und setzt beim Besucher nichts. Ein Skript oder Cookie für Statistik bräuchte einen Banner.
 - **Bei jeder Änderung neu prüfen:** Cookies, Speicher, Fremd-Requests (Vorschlag: Prüfskript `tools/inventur.cjs`, optional automatisch nach jedem Deploy).
 
 ## Erledigt
