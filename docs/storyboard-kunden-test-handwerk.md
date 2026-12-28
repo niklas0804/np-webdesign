@@ -1,6 +1,6 @@
 # Storyboard „Der Kunden-Test“, zweiter Fall „Handwerk“
 
-Stand: 23. November 2026. **Entwurf, wartet auf Freigabe von Niklas.** Gebaut wird erst nach seinem Okay (Auftrag vom 13. November 2026, 3.7).
+Stand: 28. Dezember 2026. **Von Niklas freigegeben am 28. Dezember 2026 und umgesetzt** (Auftrag vom 13. November 2026, 3.7).
 
 Standbilder: `docs/screens/kunden-test-handwerk/` (`uebersicht.png`, `m1.png` bis `m4.png`). Sie sind echtes HTML und CSS (Quelle `scripts/storyboard/kunden-test-handwerk.html`) und gelten für Desktop und Handy gleichermaßen, weil der Fall ein Handy-Fall ist. Auf dem Desktop läuft er in zwei Handykarten nebeneinander (wie „Am Handy“ beim Barbershop).
 
@@ -28,14 +28,21 @@ Zählregel (nur für diese beiden Demo-Fassungen): „Taps“ zählt jeden Tipp,
 - Platz vorab reservieren (festes Seitenverhältnis), damit nichts springt. Kein horizontaler Überlauf ab 320 px.
 - Keine Fremdanfragen, nichts gespeichert, kein Cookie. Das Cookie-Banner im Baukasten ist nur ein Bild der Simulation.
 
-## Offene Entscheidungen (bitte bestätigen oder ändern)
+## Entscheidungen (mit der Freigabe wie vorgeschlagen übernommen)
 1. **Umschalter-Beschriftung** „Barbershop | Handwerk“ und Startfall Barbershop.
 2. **Fünf Taps** im Baukasten (Banner, Menü, Service, Notfall, Seitenende). Die Zahl ist eine Annahme, damit der Weg glaubhaft lang ist. Sie gilt nur für die Demo.
 3. **Kein Kundenzitat, keine Kennzahl** zu echten Betrieben im Auflösungssatz. Vorschlag: „Wer bei kalter Heizung sucht, ruft den an, bei dem die Nummer sofort da ist. Alle Zahlen beschreiben nur diese beiden Demo-Fassungen.“
 4. **Fiktive Zeiten** („Rückmeldung in Minuten“, „auch am Wochenende“) stehen nur in der Simulation und sind dort als solche gekennzeichnet. Alternative: ganz weglassen.
 5. **Auf dem Desktop** zwei Handykarten (Baukasten links, Maßarbeit rechts), nicht nacheinander. Auf dem Handy eine Karte, Szenen nacheinander.
 
-## Technischer Plan (nach Freigabe)
+## Umsetzung (28. Dezember 2026)
+- Texte und Zahlen: `src/content/kundentest-handwerk.js`. Fassungen: `src/home/KtBaseHandwerk.astro`, `src/home/KtMassHandwerk.astro`. Ablauf: `handwerkBase` und `handwerkMass` in `src/motion/home/kundentest.js`.
+- Der Umschalter ist ein Radiofeld, den gewählten Fall zeigt das CSS (`:has`). Er funktioniert deshalb auch in der Ruhigen Ansicht und ohne JavaScript.
+- Überschrift, Unterzeile, Hinweis und Auflösung wechseln mit dem Fall. Die Überschrift „Gleicher Heizungsbauer. Ein Kunde mit kalter Heizung.“ stand nicht im Storyboard.
+- Der fünfte Tap ist der Tipp auf die Nummer am Seitenende.
+- Prüfung und Aufnahmen: `scripts/kundentest-handwerk-shots.cjs`, Bilder in `docs/screens/phase-3/`.
+
+## Technischer Plan (vor der Umsetzung)
 - `src/home/KundenTest.astro`: zweiter Fall als eigene Szene (`KtBaseHandwerk`, `KtMassHandwerk`), Umschalter; Texte in einer Datei, nicht im Markup.
 - `src/motion/home/kundentest.js`: Szenenliste je Fall; gleiche Steuerung (Pause, Nochmal).
 - Prüfungen: `check-site`, `axe`, `check-transitions`, Aufnahmen Desktop und Handy in `docs/screens/phase-3/`.

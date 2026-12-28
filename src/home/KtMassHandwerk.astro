@@ -1,0 +1,11 @@
+---
+/** Maßarbeit-Fassung des Handwerker-Falls (nur Handykarte): eine Aussage, ein großer Knopf in der Daumenzone. */
+import { HANDWERK } from '../content/kundentest-handwerk.js';
+const T = HANDWERK.massarbeit;
+---
+<div class="kt-pg is-end hm" data-l="mass">
+  <p class="hm-kopf">{HANDWERK.betrieb}</p>
+  <p class="hm-titel">{T.titel}</p>
+  <p class="hm-text">{T.text} <small>{T.klein}</small></p>
+  <div class="hm-callwrap"><div class="hm-call" data-call><svg viewBox="0 0 24 24" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg>{T.knopf}</div></div>
+</div>

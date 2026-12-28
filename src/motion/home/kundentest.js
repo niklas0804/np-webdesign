@@ -2,10 +2,11 @@
  * S3 · Der Kunden-Test: Ablauf und Steuerung (wird erst bei Annäherung geladen, siehe index.js).
  * Ein simulierter Kunde erledigt auf beiden Fassungen dasselbe: Computer = Rennen in zwei Fenstern (Termin buchen),
  * Handy = eine Karte, Szenen nacheinander (Anrufen); auf dem Computer lässt sich „Am Handy“ zuschalten (zwei Karten parallel).
+ * Zwei Fälle (Radiofeld über der Demo): „barbershop“ (Computer und Handy) und „handwerk“ (Notdienst, nur Handykarten: auf dem Computer zwei nebeneinander).
  * Nur transform und opacity (plus visibility), kein ScrollTrigger, kein Scroll-Hijacking. Das Markup steht im Endzustand;
  * jeder Lauf setzt den Anfangszustand, misst die Zielpunkte im Dokument und baut eine neue Zeitleiste (robust bei Größenänderung).
  */
-import { gsap, $, $$ } from '../base.js';
+import { gsap, ScrollTrigger, $, $$ } from '../base.js';
 
 const WIDE = matchMedia('(min-width: 1024px)');
 
@@ -17,6 +18,7 @@ export function initKundentest(sec) {
   const pauseBtn = $('[data-pause]', sec);
   const pauseLabel = $('[data-pause-label]', sec);
   const runBtns = $$('[data-run]', sec);
+  const fallWahl = $$('[data-fall-wahl]', sec);
   const devBtns = $$('[data-dev]', sec);
   const warum = $$('[data-kt-warum] li', sec);
 
@@ -27,7 +29,9 @@ export function initKundentest(sec) {
   let tl = null;
   let started = false;
 
-  const view = () => (WIDE.matches ? (device === 'phone' ? 'phones' : 'race') : 'single');
+  const fall = () => (fallWahl.find((i) => i.checked) || { value: 'barbershop' }).value;
+  const handwerk = () => fall() === 'handwerk';
+  const view = () => (handwerk() ? (WIDE.matches ? 'phones' : 'single') : WIDE.matches ? (device === 'phone' ? 'phones' : 'race') : 'single');
 
   /* ---------- Hilfen ---------- */
   /** Mitte (oder Bruchteil) eines Elements in Koordinaten von `box` (ohne Transformationen von box selbst) */
@@ -191,6 +195,71 @@ export function initKundentest(sec) {
     return { tl: tl_, end: t0 + (o.in ? 1.9 : 1.7), update: f, blocks, card };
   }
 
+  /* ---------- Handykarten, Fall „Handwerk“ (Storyboard docs/storyboard-kunden-test-handwerk.md) ---------- */
+  function handwerkBase(ctx) {
+    const { card, count } = ctx;
+    const pv = q(card, '[data-pv]'); const sc = q(pv, '[data-scroll]');
+    const skel = L(pv, 'skel'); const home = L(pv, 'home'); const menu = L(pv, 'menu'); const service = L(pv, 'service');
+    const cookie = q(pv, '[data-cookie]'); const zone = q(pv, '[data-zone]'); const label = q(pv, '[data-label]');
+    const rip = q(pv, '[data-rip]'); const fing = q(pv, '[data-fing]'); const tel = q(sc, '[data-tel]'); const nr = q(sc, '[data-nr]');
+    const blocks = $$(':scope > *', sc);
+    gsap.set(blocks, { clearProps: 'opacity,visibility,transform' });
+    gsap.set(sc, { y: 0, autoAlpha: 0 }); gsap.set([home, menu, service, cookie, zone, label, rip], { autoAlpha: 0 }); gsap.set(skel, { autoAlpha: 1 });
+    gsap.set(cookie, { y: 0 });
+    tel.classList.remove('hit');
+    const W = pv.clientWidth; const H = pv.clientHeight; const max = Math.max(0, sc.scrollHeight - H);
+    const P = {
+      ck: at(q(cookie, '[data-ckbtn]'), pv), burger: at(q(home, '[data-burger]'), pv),
+      service: at(q(menu, '[data-service]'), pv, .3), notfall: at(q(service, '[data-notfall]'), pv, .3), nr: at(nr, sc, .8),
+    };
+    P.nr.y -= max; // Lage der Nummer, wenn das Seitenende erreicht ist
+    // Das Label steht über dem rot umrandeten Kasten
+    label.style.top = `${Math.max(8, at(tel, sc, 0, 0).y - max - label.offsetHeight - 10)}px`;
+    gsap.set(fing, { x: W * 0.6, y: H * 0.6, autoAlpha: 1 });
+    const tl_ = gsap.timeline({ paused: true });
+    // Träges Laden, dann steht der Cookie-Hinweis davor (Tap 1)
+    tl_.to(skel, { opacity: 0.55, duration: 0.4, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 0.05)
+      .set(skel, { autoAlpha: 0 }, 0.9).set(home, { autoAlpha: 1 }, 0.9)
+      .set(cookie, { autoAlpha: 1, y: 40 }, 1.0).to(cookie, { y: 0, duration: 0.25, ease: 'power2.out' }, 1.0);
+    move(tl_, fing, P.ck, 1.1, 0.35); click(tl_, rip, P.ck, 1.5); tl_.set(cookie, { autoAlpha: 0 }, 1.55);
+    // Menü (2), „Service“ (3), „Notfall“ (4)
+    move(tl_, fing, P.burger, 1.65, 0.35); click(tl_, rip, P.burger, 2.05); tl_.set(menu, { autoAlpha: 1 }, 2.1);
+    move(tl_, fing, P.service, 2.2, 0.3); click(tl_, rip, P.service, 2.55); tl_.set([home, menu], { autoAlpha: 0 }, 2.6).set(service, { autoAlpha: 1 }, 2.6);
+    move(tl_, fing, P.notfall, 2.7, 0.3); click(tl_, rip, P.notfall, 3.05); tl_.set(service, { autoAlpha: 0 }, 3.1).set(sc, { autoAlpha: 1 }, 3.1);
+    // Viermal wischen bis zum Seitenende: der Finger setzt unten an und zieht mit
+    const wisch = [3.25, 3.65, 4.05, 4.45];
+    wisch.forEach((t, i) => {
+      tl_.set(fing, { x: W * 0.62, y: H * 0.74 }, t).to(fing, { y: H * 0.34, duration: 0.32, ease: 'power2.inOut' }, t)
+        .to(sc, { y: (-max * (i + 1)) / wisch.length, duration: 0.32, ease: 'power2.inOut' }, t);
+    });
+    // Die Nummer steht klein über der Daumenzone, der Tipp darauf ist der fünfte
+    tl_.to([zone, label], { autoAlpha: 1, duration: 0.2 }, 4.85).call(() => tel.classList.add('hit'), null, 4.85);
+    move(tl_, fing, P.nr, 4.95, 0.35); click(tl_, rip, P.nr, 5.35);
+    tl_.to(fing, { autoAlpha: 0, duration: 0.2 }, 5.5); // die Nummer bleibt lesbar
+    say(tl_, 'Baukasten: Nach fünf Taps und viermal Scrollen steht die Notdienstnummer klein am Seitenende, außerhalb der Daumenzone.', 5.5);
+    const f = timed(count, [[0, 'Taps 0 · Scrollen 0 ×'], [1.5, 'Taps 1 · Scrollen 0 ×'], [2.05, 'Taps 2 · Scrollen 0 ×'], [2.55, 'Taps 3 · Scrollen 0 ×'], [3.05, 'Taps 4 · Scrollen 0 ×'],
+      ...wisch.map((t, i) => [t, `Taps 4 · Scrollen ${i + 1} ×`]), [5.35, 'Taps 5 · Scrollen 4 ×']]);
+    return { tl: tl_, end: 5.9, update: f, blocks: () => blocks };
+  }
+
+  function handwerkMass(ctx) {
+    const { card, count } = ctx;
+    const pv = q(card, '[data-pv]'); const page = L(pv, 'mass');
+    const zone = q(pv, '[data-zone]'); const label = q(pv, '[data-label]'); const rip = q(pv, '[data-rip]'); const fing = q(pv, '[data-fing]');
+    const blocks = $$(':scope > *', page);
+    gsap.set(blocks, { clearProps: 'opacity,visibility,transform' });
+    gsap.set(page, { autoAlpha: 1 }); gsap.set([zone, label, rip], { autoAlpha: 0 });
+    gsap.set(fing, { x: pv.clientWidth * 0.8, y: pv.clientHeight * 0.5, autoAlpha: 1 });
+    const p = at(q(pv, '[data-call]'), pv, .92, .76);
+    const tl_ = gsap.timeline({ paused: true });
+    tl_.to(zone, { autoAlpha: 1, duration: 0.25 }, 0.35);
+    move(tl_, fing, p, 0.55, 0.45); click(tl_, rip, p, 1.1);
+    tl_.to(label, { autoAlpha: 1, duration: 0.25 }, 1.25);
+    say(tl_, 'Maßarbeit: Ein Tipp auf „Notdienst anrufen“ in der Daumenzone, der Anruf läuft.', 1.5);
+    const f = timed(count, [[0, 'Taps 0 · Scrollen 0 ×'], [1.1, 'Taps 1 · Scrollen 0 ×']]);
+    return { tl: tl_, end: 1.7, update: f, blocks, card };
+  }
+
   /* Übergang auf der einen Handykarte: die Baukasten-Seite zerfällt in Blöcke, die sich zur Maßarbeit neu ordnen (höchstens 600 ms) */
   function decay(baseRes, massRes) {
     const tl_ = gsap.timeline({ paused: true });
@@ -201,10 +270,20 @@ export function initKundentest(sec) {
     return tl_;
   }
 
+  /* Dasselbe für den Fall „Handwerk“, fertig nach 600 ms. Zerlegt werden nur die Blöcke, die am Seitenende im Bild sind. */
+  function decayHandwerk(baseRes, massRes) {
+    const tl_ = gsap.timeline({ paused: true });
+    tl_.to(baseRes.blocks().slice(-4), { x: (i) => (i % 2 ? 30 : -30), y: (i) => -12 - i * 8, rotation: (i) => (i % 2 ? 5 : -5), autoAlpha: 0, duration: 0.22, stagger: 0.03, ease: 'power2.in' }, 0)
+      .to(massRes.card, { autoAlpha: 1, duration: 0.15 }, 0.2)
+      .fromTo(massRes.blocks, { y: 26, scale: 0.94, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.24, stagger: { amount: 0.14 }, ease: 'power2.out' }, 0.22);
+    return tl_;
+  }
+
   /* ---------- Lauf aufbauen und spielen ---------- */
   function ctxs(v) {
-    const win = (k) => { const w = $(`[data-win="${k}"]`, demo); return { win: w, count: $('[data-count]', w) }; };
-    const card = (k) => { const c = $(`[data-phone="${k}"]`, demo); return { card: c, count: $('[data-count]', c) }; };
+    const box = $(`[data-fall="${fall()}"]`, demo);
+    const win = (k) => { const w = $(`[data-win="${k}"]`, box); return { win: w, count: $('[data-count]', w) }; };
+    const card = (k) => { const c = $(`[data-phone="${k}"]`, box); return { card: c, count: $('[data-count]', c) }; };
     return v === 'race' ? { b: win('b'), m: win('m') } : { b: card('b'), m: card('m') };
   }
 
@@ -233,14 +312,15 @@ export function initKundentest(sec) {
       if (mode !== 'b') add(rm); else rm.tl.kill();
     } else {
       const single = v === 'single';
-      const b = phoneBase(C.b);
+      const hw = handwerk();
+      const b = hw ? handwerkBase(C.b) : phoneBase(C.b);
       gsap.set(C.b.card, { autoAlpha: single && mode === 'm' ? 0 : 1 });
       gsap.set(C.m.card, { autoAlpha: single && mode !== 'm' ? 0 : 1 });
-      const m = phoneMass(C.m, { in: single && mode === 'both' });
+      const m = hw ? handwerkMass(C.m) : phoneMass(C.m, { in: single && mode === 'both' });
       if (mode !== 'm') add(b); else b.tl.kill();
       if (mode === 'both' && single) {
         const gap = b.end + 0.1;
-        master.add(decay(b, m).paused(false), gap);
+        master.add((hw ? decayHandwerk : decay)(b, m).paused(false), gap);
         add(m, gap + 0.3);
       } else if (mode !== 'b') add(m); else m.tl.kill();
     }
@@ -258,6 +338,12 @@ export function initKundentest(sec) {
     device = b.dataset.dev;
     devBtns.forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
     play('both');
+    ScrollTrigger.refresh(); // Fenster und Handykarten sind verschieden hoch: die Auslöser darunter neu messen
+  }));
+  fallWahl.forEach((i) => i.addEventListener('change', () => {
+    started = true;
+    play('both');
+    ScrollTrigger.refresh();
   }));
   pauseBtn.addEventListener('click', () => {
     if (!tl) return;

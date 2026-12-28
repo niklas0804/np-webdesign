@@ -2,15 +2,21 @@
 /**
  * S3 · Der Kunden-Test (Startseite, Leinen). Ein simulierter Kunde will auf beiden Fassungen des Barbershops Messingstuhl dasselbe erreichen:
  * am Computer einen Termin buchen (zwei Fenster, ein Rennen), auf dem Handy anrufen (eine Handykarte, Szenen nacheinander).
- * Beide Fassungen sind echtes HTML und CSS (KtBase, KtMass), keine Videos. Die Zahlen beschreiben nur diese beiden Demo-Fassungen.
+ * Zweiter Fall „Handwerk“ (Umschalter): Samstagabend, Heizung kalt, der Kunde sucht den Notdienst. Nur am Handy, Texte in content/kundentest-handwerk.js.
+ * Der Umschalter ist ein Radiofeld, das CSS zeigt den gewählten Fall (:has). Er geht deshalb auch ohne JavaScript und in der Ruhigen Ansicht.
+ * Beide Fassungen sind echtes HTML und CSS (KtBase, KtMass, KtBaseHandwerk, KtMassHandwerk), keine Videos. Die Zahlen beschreiben nur diese beiden Demo-Fassungen.
  * Das Markup zeigt den Endzustand: Ruhige Ansicht und Seiten ohne JavaScript zeigen Standbilder mit Labels und Zählern.
  * Ablauf und Steuerung: src/motion/home/kundentest.js (wird erst bei Annäherung geladen, kein Scroll-Hijacking, kein ScrollTrigger).
  */
 import { TEXT } from '../config/journey.js';
 import KtBase from './KtBase.astro';
 import KtMass from './KtMass.astro';
+import KtBaseHandwerk from './KtBaseHandwerk.astro';
+import KtMassHandwerk from './KtMassHandwerk.astro';
+import { HANDWERK as H } from '../content/kundentest-handwerk.js';
 import '../styles/kundentest.css';
 const { row } = Astro.props;
+const Z = H.zahlen;
 const WARUM = [
   ['Vertrauen in drei Sekunden.', 'Eigene Bilder statt Stockfoto: Der Kunde sieht sofort, wo er ist.'],
   ['Anfragen statt Absprünge.', 'Telefon, Termin und Öffnungszeiten genau dort, wo der Kunde sucht.'],
@@ -20,12 +26,20 @@ const WARUM = [
 <section id={row.anchor} class="kt" data-section={row.id} data-counter={row.label} data-ground={row.ground} data-tone={row.tone} aria-labelledby="kt-title" data-kt>
   <div class="kt-in">
     <p class="kicker">Der Unterschied</p>
-    <h2 id="kt-title" class="kt-title"><span>Gleicher Barbershop.</span> <span>Ein Kunde mit einem Ziel.</span></h2>
-    <p class="kt-sub mono"><span class="kt-sub-pc">Termin buchen. Wie lange dauert das?</span><span class="kt-sub-ph">Anrufen. Wie lange dauert das?</span></p>
+    <h2 id="kt-title" class="kt-title"><span class="kt-nur-b">Gleicher Barbershop.</span> <span class="kt-nur-b">Ein Kunde mit einem Ziel.</span>{H.titel.map((t) => <span class="kt-nur-h">{t} </span>)}</h2>
+    <p class="kt-sub mono kt-nur-b"><span class="kt-sub-pc">Termin buchen. Wie lange dauert das?</span><span class="kt-sub-ph">Anrufen. Wie lange dauert das?</span></p>
+    <p class="kt-sub mono kt-nur-h">{H.sub}</p>
+
+    <fieldset class="kt-seg kt-fall">
+      <legend class="visually-hidden">Beispiel wählen</legend>
+      <label><input type="radio" name="kt-fall" value="barbershop" checked data-fall-wahl /><span>Barbershop</span></label>
+      <label><input type="radio" name="kt-fall" value="handwerk" data-fall-wahl /><span>Handwerk</span></label>
+    </fieldset>
 
     <div class="kt-demo" data-kt-demo role="group" aria-describedby="kt-desc">
-      <p id="kt-desc" class="visually-hidden">Simulierter Ablauf mit der Studie Messingstuhl. Am Computer braucht der Kunde auf der Baukasten-Seite sechs Klicks auf drei Seiten und findet keinen Termin, auf der Maßarbeit-Seite bucht er in zwei Klicks. Auf dem Handy sind es im Baukasten vier Taps und dreimal Scrollen, bis er die Telefonnummer ganz unten findet, bei der Maßarbeit ein Tipp auf „Anrufen“.</p>
+      <p id="kt-desc" class="visually-hidden"><span class="kt-nur-b">Simulierter Ablauf mit der Studie Messingstuhl. Am Computer braucht der Kunde auf der Baukasten-Seite sechs Klicks auf drei Seiten und findet keinen Termin, auf der Maßarbeit-Seite bucht er in zwei Klicks. Auf dem Handy sind es im Baukasten vier Taps und dreimal Scrollen, bis er die Telefonnummer ganz unten findet, bei der Maßarbeit ein Tipp auf „Anrufen“.</span><span class="kt-nur-h">{H.beschreibung}</span></p>
 
+      <div class="kt-nur-b" data-fall="barbershop">
       <!-- Rennen am Computer -->
       <div class="kt-race" data-kt-race aria-hidden="true">
         <div class="kt-win kt-win-b" data-win="b">
@@ -85,6 +99,36 @@ const WARUM = [
           </div>
         </div>
       </div>
+      </div>
+
+      <!-- Zweiter Fall: Notdienst am Handy (auf dem Computer zwei Karten nebeneinander, auf dem Handy eine nach der anderen) -->
+      <div class="kt-nur-h kt-fall-h" data-fall="handwerk">
+        <div class="kt-phones" data-kt-phones aria-hidden="true">
+          <div class="kt-phone kt-phone-b" data-phone="b">
+            <div class="kt-ptop mono"><span>Baukasten</span><b class="kt-count" data-count>Taps {Z.baseTaps} · Scrollen {Z.baseScroll} ×</b></div>
+            <p class="kt-sim mono">{H.sim}</p>
+            <div class="kt-pv" data-pv>
+              <KtBaseHandwerk />
+              <div class="kt-pg kt-b" data-l="skel"><div class="bk-skelnav"></div><div class="bk-skel"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><div class="row"><i></i><i></i><i></i></div></div></div>
+              <div class="kt-zone" data-zone><span>Daumenzone</span></div>
+              <p class="kt-label" data-label>{H.baukasten.label}</p>
+              <i class="kt-rip" data-rip></i>
+              <i class="kt-fing" data-fing></i>
+            </div>
+          </div>
+          <div class="kt-phone kt-phone-m" data-phone="m">
+            <div class="kt-ptop mono"><span>Maßarbeit</span><b class="kt-count" data-count>Taps {Z.massTaps} · Scrollen {Z.massScroll} ×</b></div>
+            <p class="kt-sim mono">{H.sim}</p>
+            <div class="kt-pv" data-pv>
+              <KtMassHandwerk />
+              <div class="kt-zone" data-zone><span>Daumenzone</span></div>
+              <p class="kt-label kt-label-good" data-label>{H.massarbeit.label}</p>
+              <i class="kt-rip" data-rip></i>
+              <i class="kt-fing" data-fing></i>
+            </div>
+          </div>
+        </div>
+      </div>
       <p class="visually-hidden" role="status" aria-live="polite" data-kt-live></p>
     </div>
 
@@ -94,18 +138,26 @@ const WARUM = [
         <button type="button" data-run="m" aria-pressed="false">Maßarbeit</button>
         <button type="button" data-run="both">Nochmal</button>
       </div>
-      <div class="kt-seg kt-dev" role="group" aria-label="Gerät">
+      <div class="kt-seg kt-dev kt-nur-b" role="group" aria-label="Gerät">
         <button type="button" data-dev="pc" aria-pressed="true">Am Computer</button>
         <button type="button" data-dev="phone" aria-pressed="false">Am Handy</button>
       </div>
       <button type="button" class="kt-pause" data-pause><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true" focusable="false"><rect x="1" y="1" width="3.4" height="12" fill="currentColor" /><rect x="7.6" y="1" width="3.4" height="12" fill="currentColor" /></svg><span data-pause-label>Pause</span></button>
     </div>
-    <p class="kt-note mono">Demo · simulierter Ablauf mit der Studie Messingstuhl</p>
+    <p class="kt-note mono kt-nur-b">Demo · simulierter Ablauf mit der Studie Messingstuhl</p>
+    <p class="kt-note mono kt-nur-h">{H.hinweis}</p>
 
     <div class="kt-res" data-kt-res>
+      <div class="kt-nur-b">
       <div class="kt-res-pc kt-res-vals"><div><span class="mono">Baukasten</span><span class="kt-val kt-val-a">6 <small>Klicks</small></span></div><div><span class="mono">Maßarbeit</span><span class="kt-val kt-val-b">2 <small>Klicks</small></span></div></div>
       <div class="kt-res-ph kt-res-vals"><div><span class="mono">Baukasten</span><span class="kt-val kt-val-a">4 <small>Taps</small></span></div><div><span class="mono">Maßarbeit</span><span class="kt-val kt-val-b">1 <small>Tap</small></span></div></div>
       <p class="kt-close">Jeder Schritt zu viel ist ein Kunde, der zur Konkurrenz geht.</p>
+      </div>
+      <div class="kt-nur-h">
+        <div class="kt-res-vals"><div><span class="mono">Baukasten</span><span class="kt-val kt-val-a">{Z.baseTaps} <small>Taps</small></span></div><div><span class="mono">Maßarbeit</span><span class="kt-val kt-val-b">{Z.massTaps} <small>Tap</small></span></div></div>
+        <p class="kt-close">{H.schluss}</p>
+        <p class="kt-note mono">{H.schlussHinweis}</p>
+      </div>
     </div>
 
     <ul class="kt-warum" data-kt-warum>

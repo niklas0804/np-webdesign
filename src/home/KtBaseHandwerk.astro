@@ -1,0 +1,36 @@
+---
+/**
+ * Baukasten-Fassung des Handwerker-Falls (nur Handykarte): Startseite, Menü, „Service“ und die lange Seite „Notfall“, an deren Ende die Nummer steht.
+ * Das Markup steht im Endzustand (Seitenende von „Notfall“); kundentest.js setzt den Anfangszustand.
+ */
+import { HANDWERK } from '../content/kundentest-handwerk.js';
+const T = HANDWERK.baukasten;
+const N = T.notfall;
+---
+<div class="kt-scroll kt-b hb" data-scroll>
+  <div class="hb-nav"><b>{T.logo}</b><i class="hb-burger"></i></div>
+  <div class="hb-stock"><span>Stockfoto</span></div>
+  <div class="hb-sec"><p class="bk-h">{N.titel}</p><p class="bk-text">{N.text}</p></div>
+  <ul class="hb-hints">{N.hinweise.map((h) => <li>{h}</li>)}</ul>
+  <div class="hb-sec"><p class="bk-h">{N.formTitel}</p></div>
+  <div class="hb-form">{N.felder.map((f, i) => <p>{f}<span class={i === N.felder.length - 1 ? 't' : undefined}></span></p>)}<em>{N.senden}</em></div>
+  <div class="hb-sec"><p class="bk-h">{N.kontaktTitel}</p></div>
+  <div class="hb-tel hit" data-tel><p><b>{N.buero}</b><br />{N.tel}</p><p class="hb-nr" data-nr>{N.notdienst}</p></div>
+  <div class="hb-foot">{N.fuss.map((f) => <span>{f}</span>)}</div>
+</div>
+<div class="kt-pg kt-b hb" data-l="service">
+  <div class="hb-nav"><b>{T.logo}</b><i class="hb-burger"></i></div>
+  <div class="hb-sec"><p class="bk-h">{T.service.titel}</p><p class="bk-text">{T.service.text}</p></div>
+  <div class="hb-list">{T.service.punkte.map((p) => <p data-notfall={p === 'Notfall' ? '' : undefined}>{p}<span>›</span></p>)}</div>
+</div>
+<div class="kt-pg kt-b hb" data-l="home">
+  <div class="hb-nav"><b>{T.logo}</b><i class="hb-burger" data-burger></i></div>
+  <div class="hb-stock"><span>Stockfoto</span></div>
+  <div class="hb-sec"><p class="bk-h">{T.start.titel}</p><p class="bk-text">{T.start.text}</p></div>
+  <div class="hb-tiles">{T.start.kacheln.map((k) => <span>{k}</span>)}</div>
+</div>
+<div class="kt-pg kt-b hb hb-menu" data-l="menu">
+  <div class="hb-nav"><b>{T.logo}</b><i class="hb-burger"></i></div>
+  <div class="hb-list">{T.menue.map((m) => <p data-service={m === 'Service' ? '' : undefined}>{m}</p>)}</div>
+</div>
+<div class="hb-cookie" data-cookie><p>{T.cookie.text}</p><b data-ckbtn>{T.cookie.ja}</b><u>{T.cookie.mehr}</u></div>

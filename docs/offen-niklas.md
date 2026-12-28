@@ -30,7 +30,7 @@ Stand: 23. November 2026 (Phase 3 des Arbeitsauftrags „Vertrauen, Leistungen, 
 - [ ] **Social-Vorschaubilder** ansehen (`public/images/social/`).
 
 ## 4. Tests, die nur Niklas machen kann
-- [ ] Echte Geräte (iPhone, Android, Tablet): Adressleiste und `svh`/`lvh` beim Scrollen, Kunden-Test „Der Unterschied“ (Handy-Szenen, Daumenzone, Pause), Musterkoffer.
+- [ ] Echte Geräte (iPhone, Android, Tablet): Adressleiste und `svh`/`lvh` beim Scrollen, Kunden-Test „Der Unterschied“ (beide Fälle, Barbershop und Handwerk: Handy-Szenen, Daumenzone, Pause), Musterkoffer.
 - [ ] **Lighthouse mobil** (Ziel ≥ 90) auf `/` und `/welten`. Lokal nicht gelaufen. Die Ladewerte (LCP ≤ 2,0 s, INP ≤ 150 ms, CLS ≤ 0,05, erste Ansicht ≤ 350 KB) sind nicht gemessen.
 - [ ] VoiceOver (iOS/macOS), NVDA (Windows), Tastatur-Runde, 200 % Zoom.
 - [ ] Testversion auf einer Subdomain hochladen und durchklicken (`docs/testversion-hostinger.md`).
@@ -44,6 +44,7 @@ Stand: 23. November 2026 (Phase 3 des Arbeitsauftrags „Vertrauen, Leistungen, 
 - **Bei jeder Änderung neu prüfen:** Cookies, Speicher, Fremd-Requests (Vorschlag: Prüfskript `tools/inventur.cjs`, optional automatisch nach jedem Deploy).
 
 ## Erledigt
+- [x] Kunden-Test, Fall „Handwerk“ (3.7): Storyboard freigegeben und umgesetzt (28. Dezember 2026).
 - [x] Welt 01: Laib-Zeichnung durch Foto-Platzhalter ersetzt (9. Oktober 2026).
 - [x] Name Welt 07 bleibt TORQUEL (9. Oktober 2026).
 - [x] Demo-Code der Welten 02, 03 und 06 liegt nicht vor, die Welten bleiben Entwürfe nach der Blueprint (9. Oktober 2026).
