@@ -12,6 +12,8 @@
 /* Erstes Bild von /welten: Stil und Layout der neun Welten (rund 2.500 Elemente) warten, bis der Werkplan gezeichnet ist.
    Nur bis zum zweiten Bild (data-painted, mode-init.js); gemessen wird erst danach. Ruhig und ohne JavaScript: keine Wirkung. */
 html[data-mode='desktop']:not([data-painted]) .world, html[data-mode='mobile']:not([data-painted]) .world { content-visibility: auto; contain-intrinsic-size: auto 100svh; }
+/* Handy: große Abstände innerhalb der Welten enger (13. November 2026, 3.4: /welten am Handy unter 30 Bildschirmhöhen) */
+@media (max-width: 1023px) { .world { --s8: 48px; --s9: 56px; --s10: 72px; --block: 80px; } }
 .world-inner { max-width: var(--max); margin: 0 auto; display: grid; gap: var(--s5); align-content: start; }
 .world .kicker { color: var(--accent); }
 .world[data-tone='dark'] .kicker { color: var(--accent); }
@@ -26,6 +28,10 @@ html[data-mode='desktop']:not([data-painted]) .world, html[data-mode='mobile']:n
 .note-text { font-size: var(--fs-lead); line-height: 1.35; font-weight: 520; }
 .note-tag { color: var(--stein); }
 .world[data-tone='dark'] .note-tag { color: var(--asche); }
+.note-cta { display: grid; gap: var(--s3); justify-items: start; padding-top: var(--s4); border-top: 1px solid var(--haarlinie); }
+.world[data-tone='dark'] .note-cta { border-top-color: rgba(240, 235, 227, .2); }
+.note-cta-q { font-family: var(--mono); font-size: var(--fs-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--orange-text); }
+.world[data-tone='dark'] .note-cta-q { color: var(--glut); }
 .note-link { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; }
 @media (hover: hover) and (pointer: fine) { .world[data-tone='dark'] .note-link:hover { color: var(--glut); } }
 .credit { color: inherit; opacity: .8; margin-top: var(--s7); font-size: var(--fs-mono-xs); }
@@ -51,7 +57,7 @@ html[data-mode='desktop'] .transition, html[data-mode='mobile'] .transition {
 html[data-mode='desktop'] main > section:not(.transition), html[data-mode='mobile'] main > section:not(.transition) { position: relative; z-index: 1; }
 html[data-mode='desktop'] .t-stage, html[data-mode='mobile'] .t-stage { display: block; position: sticky; top: 0; z-index: 0; height: 100svh; height: 100lvh; overflow: hidden; background: var(--from); }
 html[data-mode='desktop'] .t-wipe, html[data-mode='mobile'] .t-wipe { display: block; position: absolute; inset: 0; background: var(--to); transform: translateY(100%); }
-html[data-mode='desktop'] .t-thread, html[data-mode='mobile'] .t-thread { display: block; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: var(--np-orange); transform: scaleX(0); transform-origin: left; }
+html[data-mode='desktop'] .t-thread, html[data-mode='mobile'] .t-thread { display: block; position: absolute; left: 0; right: 0; top: 28%; height: 4px; background: var(--np-orange); transform: scaleX(0); transform-origin: left; }
 /* Ebene des Staffelstabs: ohne Höhe, klebt wie die Bühne, liegt über den Welten (z-index 2), lässt alles durch */
 html[data-mode='desktop'] .t-baton, html[data-mode='mobile'] .t-baton { display: block; position: sticky; top: 0; z-index: 2; height: 0; margin-top: calc(-100 * 1lvh); pointer-events: none; }
 .t-baton-in { position: absolute; left: 0; top: 0; width: 100%; height: 100svh; height: 100lvh; overflow: hidden; visibility: hidden; perspective: 1200px; }
@@ -82,7 +88,7 @@ html[data-mode='desktop'] .t-ws-line, html[data-mode='mobile'] .t-ws-line { disp
 .transition[data-variant] .t-wipe, .transition[data-variant] .t-thread { display: none !important; }
 .transition[data-variant='goldlinie'] .t-wipe { display: block !important; }
 
-/* ---------- Abschnitt „Über mich“ (abgeschaltet, Komponente bleibt) ---------- */
+/* ---------- Abschnitt „Über mich“ (Startseite, ruhig, ohne Pin) ---------- */
 .interlude { position: relative; background: var(--ground); min-height: calc(var(--len) * 1svh); padding: var(--block) var(--gutter); overflow: clip; } /* clip statt hidden: hidden bricht position: sticky */
 .interlude-inner { max-width: var(--max); margin: 0 auto; }
 .on-dark { color: var(--leinen); }
@@ -98,6 +104,11 @@ html[data-mode='desktop'] .t-ws-line, html[data-mode='mobile'] .t-ws-line { disp
 .window-photo img { object-fit: cover; object-position: 50% 30%; }
 .window-frame .mono { color: var(--tinte); text-transform: none; letter-spacing: .02em; }
 .ich-text h2 { margin-bottom: var(--s5); }
+.ich-text .kicker { margin-bottom: var(--s3); }
+.ich-more { margin-top: var(--s5); }
+/* Ohne Porträt: reines Textlayout, eine ruhige Spalte */
+.ich-grid-text { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1024px) { .ich-grid-text { grid-template-columns: minmax(0, 46rem); } }
 .ich-text p + p { margin-top: var(--s4); }
 
 /* ---------- Finale und Kontakt ---------- */
@@ -160,6 +171,12 @@ html[data-mode='desktop'] .t-ws-line, html[data-mode='mobile'] .t-ws-line { disp
 @media (min-width: 1024px) { .footer-cols { grid-template-columns: 1fr 1fr 1fr; } }
 .footer .link { color: var(--leinen); }
 .footer-links { display: grid; gap: var(--s1); }
+.footer-branchen { display: grid; gap: var(--s2); color: var(--asche); margin-top: var(--s7); }
+.footer-branchen ul { display: grid; gap: 0 var(--s7); }
+@media (min-width: 640px) { .footer-branchen ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .footer-branchen ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.footer-branchen a { display: inline-flex; align-items: center; min-height: 44px; color: var(--leinen); }
+@media (hover: hover) and (pointer: fine) { .footer-branchen a:hover { color: var(--glut); } }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--leinen); }
 @media (hover: hover) and (pointer: fine) { .footer-links a:hover { color: var(--glut); } }
 .footer .partner-badge { margin-top: var(--s7); }
@@ -167,17 +184,13 @@ html[data-mode='desktop'] .t-ws-line, html[data-mode='mobile'] .t-ws-line { disp
 
 /* Bildplatzhalter (Blueprint T.1, Punkt 10: fehlende Inhalte als sichtbarer Platzhalter). Farben folgen der Welt. */
 .foto-platzhalter { margin: 0; }
-.fp-frame { display: grid; align-content: center; justify-items: start; gap: var(--s2); padding: var(--s5); position: relative;
-  border: 2px dashed currentColor; color: var(--text);
-  background: repeating-linear-gradient(135deg, color-mix(in srgb, currentColor 7%, transparent) 0 10px, transparent 10px 20px); }
+.fp-frame { display: grid; align-content: end; justify-items: start; padding: var(--s3); position: relative;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent); color: var(--text);
+  background: color-mix(in srgb, currentColor 6%, transparent); }
 .fp-frame[data-ratio='3-2'] { aspect-ratio: 3 / 2; } .fp-frame[data-ratio='4-3'] { aspect-ratio: 4 / 3; } .fp-frame[data-ratio='21-9'] { aspect-ratio: 21 / 9; }
 .fp-frame[data-ratio='4-5'] { aspect-ratio: 4 / 5; } .fp-frame[data-ratio='1-1'] { aspect-ratio: 1; } .fp-frame[data-ratio='16-9'] { aspect-ratio: 16 / 9; }
-.fp-frame p { margin: 0; max-width: 48ch; font-size: .875rem; line-height: 1.4; text-align: left; text-transform: none; letter-spacing: 0; }
-.fp-tag { font-family: var(--mono); font-size: var(--fs-mono-xs) !important; letter-spacing: .1em !important; text-transform: uppercase !important; background: var(--text); color: var(--ground); padding: 3px 8px; }
-.fp-titel { font-weight: 700; font-size: 1rem !important; }
-.fp-k { font-weight: 700; }
-.fp-meta { opacity: .85; }
-@media (max-width: 599px) { .fp-frame { padding: var(--s3); gap: var(--s1); } .fp-frame p { font-size: .8125rem; } }
+.fp-frame p { margin: 0; max-width: 48ch; text-align: left; text-transform: none; letter-spacing: 0; }
+.fp-tag { font-family: var(--mono); font-size: var(--fs-mono-xs) !important; letter-spacing: .1em !important; text-transform: uppercase !important; }
 
 /* NP-Zeichen im Übergang 09 → Finale: gezeichnete Striche und das echte Logo liegen an derselben Stelle der Bühne */
 .t-np, .t-np-real { position: absolute; display: block; overflow: visible; pointer-events: none; }

@@ -1,15 +1,43 @@
 # Prüfliste für die rechtliche Prüfung (np-webdesign.de, Relaunch)
 
-Stand: 7. Oktober 2026 · Verantwortlicher: Niklas Prüfling, Einzelunternehmen, Friedrich-Ebert-Straße 60, 92421 Schwandorf
+Stand: 13. November 2026 (Datenschutzerklärung und Prüfliste um Rückruf, Telefon, Website-Check und `np-calm`-Laufzeit ergänzt; Rest Stand 7. Oktober 2026) · Verantwortlicher: Niklas Prüfling, Einzelunternehmen, Friedrich-Ebert-Straße 60, 92421 Schwandorf
 Quelle der Texte: `src/content/impressum.html`, `src/content/datenschutz.html`, `src/components/*`, `public/api/kontakt.php`.
 Diese Liste ist keine Rechtsberatung. Sie sagt, was die Seite tut, und fragt, was geprüft werden soll.
+
+## 0. Ergebnis der Prüfung vom 28. Dezember 2026
+
+Geprüft von Claude anhand der genannten Quellen, nicht von einem Anwalt. Die Abschnitte darunter sind der ältere Fragenkatalog; wo sie abweichen, gilt dieser Abschnitt.
+
+| Punkt | Ergebnis | Quelle |
+| --- | --- | --- |
+| Speicherdauer Logfiles | bis zu 7 Tage, eingetragen | [Hostinger-Hilfe](https://www.hostinger.com/support/?p=25412) (geändert 7. Dezember 2026) |
+| Vertragspartner Hostinger | Die Nutzungsbedingungen nennen für EU-Kunden Hostinger International Ltd. (Zypern), die Rechnung HOSTINGER operations, UAB. Der Text nennt beide. | [Nutzungsbedingungen](https://hostinger.com/legal/universal-terms-of-service-agreement), [DPA](https://hostinger.com/legal/dpa) |
+| Auftragsverarbeitung Hostinger | Das DPA ist durch Verweis Teil der Nutzungsbedingungen, eine eigene Unterschrift ist nicht vorgesehen. Unterauftragnehmer in Anhang 3, Standardvertragsklauseln in Abschnitt 9. | [DPA](https://hostinger.com/legal/dpa) (Stand 27. November 2026) |
+| Auftragsverarbeitung IONOS | seit 19. Juli 2022 Teil der AGB, bei älteren Verträgen im Kundenkonto abschließen | [IONOS-Hilfe](https://www.ionos.de/hilfe/index.php?id=3212) |
+| Impressum | Name, Anschrift, E-Mail und Telefon vorhanden; eine vorhandene USt-IdNr. ist Pflicht und wurde ergänzt. Eine Wirtschafts-Identifikationsnummer ebenso, sobald sie zugeteilt ist. Die Steuernummer gehört nicht hinein. | [§ 5 DDG](https://www.gesetze-im-internet.de/ddg/__5.html), [IHK Regensburg](https://www.ihk.de/regensburg/fachthemen/recht/online-recht-und-datenschutz/online-recht/pflichtangaben-im-internet-impressum-1394836) |
+| Haftungsausschluss | entfernt: rechtlich nutzlos, einzelne Formulierungen wurden schon abgemahnt | [IT-Recht Kanzlei](https://www.it-recht-kanzlei.de/disclaimer-sinn-unsinn.html) (2019) |
+| Verbraucherstreitbeilegung | Hinweis bei höchstens zehn Beschäftigten nicht vorgeschrieben, bleibt freiwillig stehen. Kein Link zur OS-Plattform (abgeschaltet). | [§ 36 VSBG](https://www.gesetze-im-internet.de/vsbg/__36.html) |
+| Widerrufsbutton (seit 19. Juni 2026) | nicht nötig: Auf der Seite wird kein Vertrag geschlossen, und das Angebot richtet sich an Unternehmen (Satz auf `/leistungen` ergänzt) | [IHK Osnabrück](https://www.ihk.de/osnabrueck/recht-und-fair-play/recht/internetrecht/widerrufsbutton-ab-juni-2026-6975440) |
+| Preise | Hinweis auf § 19 UStG richtig, nie „inkl. MwSt.“ schreiben | [IHK Osnabrück](https://www.ihk.de/osnabrueck/recht-und-fair-play/recht/internetrecht/preisangaben-bei-umsatzsteuer-befreiten-kleinunternehmern-1085390) |
+| Barrierefreiheit (BFSG) | keine Pflicht: Dienstleister mit weniger als 10 Beschäftigten und höchstens 2 Mio. € Umsatz sind ausgenommen | [IHK Darmstadt](https://www.ihk.de/darmstadt/produktmarken/recht-und-fair-play/online-auftritt/barrierfreiheitsstaerkungsgesetz-6247610) |
+| Digital Omnibus (DSGVO, Cookies) | noch nicht in Kraft, DSGVO und § 25 TDDDG gelten unverändert | [Stand 22. Dezember 2026](https://sp-unternehmerforum.de/digital-omnibus-ki-gesetz-aenderungen/) |
+| Datenschutzerklärung | Widerspruchsrecht hervorgehoben (Art. 21 Abs. 4 DSGVO), Hinweis zur Bereitstellungspflicht und zu automatisierten Entscheidungen (Art. 13 Abs. 2 lit. e und f) und Telefonnummer ergänzt | DSGVO |
+| Aussage „ohne Cookies und Fremdanfragen“ (FAQ) | galt nicht für das Premium-Paket mit externem Buchungsdienst, eingeschränkt | `src/config/site.js` |
+
+**Restrisiko:**
+- Namen: Die Registersuche beim DPMA und EUIPO ersetzt auch bei leerem Ergebnis keine Ähnlichkeitsprüfung.
+- Drittlandübermittlung über Hostinger: Der Text gibt Hostingers Zusagen wieder; ob sie im Einzelfall genügen, ist nicht geprüft.
+- Zusagen mit fester Frist („innerhalb von 2 Werktagen“, „spätestens am nächsten Werktag“, „innerhalb einer Woche“) müssen eingehalten werden, sonst sind sie irreführende Werbung.
+- Werbung für Kanzleien, Physiotherapie und Coaching: Die Texte richten sich an Betriebe als Kunden; für deren eigene Websites gilt zusätzlich ihr Berufsrecht.
 
 ## 1. Was die Seite technisch tut (Grundlage der Prüfung)
 
 | Vorgang | Daten | Empfänger | Stand |
 | --- | --- | --- | --- |
 | Seitenaufruf | IP-Adresse, Zeitpunkt, Seite, Browserkennung (Server-Logfiles) | HOSTINGER operations, UAB, Vilnius (Auftragsverarbeiter), dessen Unterauftragnehmer (u. a. AWS, Google Cloud) | läuft |
-| Kontaktformular | Name, E-Mail, Nachricht; freiwillig Unternehmen, Telefon, Anliegen | Hostinger (Entgegennahme, Versand), IONOS SE (Postfach) | gebaut |
+| Kontaktformular | Name, E-Mail, Nachricht (oder gewähltes Anliegen); freiwillig Unternehmen, Telefon, Adresse der jetzigen Website | Hostinger (Entgegennahme, Versand), IONOS SE (Postfach) | gebaut |
+| Rückruf-Formular (neu 13. November 2026) | Name, Telefon; freiwillig Wunschzeit | Hostinger (Entgegennahme, Versand), IONOS SE (Postfach) | gebaut |
+| Telefonnummer auf der Seite (neu) | nichts, solange niemand anruft (`tel:`-Link, keine Erfassung) | Telefonanbieter beim Anruf | läuft |
 | Direkte E-Mail oder Anruf | was der Absender mitteilt | IONOS SE (Postfach), Telefonanbieter | läuft |
 | „Ruhige Ansicht“ | ein Eintrag im Browser (localStorage `np-calm`), erst nach Klick | niemand, bleibt im Browser | läuft |
 | Statistik (Matomo, eigener Server) | Seitenaufrufe, Scrolltiefe, Klicks, gekürzte IP, Besucherkennung im Cookie | eigene Installation bei Hostinger | **geplant, noch nicht gebaut** |
@@ -47,8 +75,12 @@ Technisch abgesichert (Prüfskript `tools/check-site.cjs`): null Anfragen an fre
 - [ ] Spamschutz ohne Personenbezug (Honeypot, Zeitprüfung mit übertragenem Zeitpunkt des Seitenaufrufs, Linkfilter, Zustellung mit Betreff-Markierung statt Verwerfen, Mengenbegrenzung nach Gesamtzahl pro Stunde, ohne IP-Speicherung): Darstellung im Text richtig und ausreichend?
 - [ ] Hinweis, dass der Formularinhalt bis zum Absenden im Browser bleibt (Live-Vorschau lokal): sinnvoll oder überflüssig?
 
+- [ ] **Rückruf** (neu): Name und Telefonnummer, Zeitwunsch freiwillig; gleicher Weg und gleiche Schutzmaßnahmen wie die Anfrage; Speicherdauer „bis zur Bearbeitung“. Hinweis am Formular („nur für den Rückruf“) ausreichend? Der Text sagt, ich rufe „falls ich Sie nicht erreiche, später noch einmal“ an: Ist das gedeckt?
+- [ ] **Website-Check** (neu): Das Feld „Ihre jetzige Website“ ist freiwillig; die Adresse dient nur dem Website-Check (öffentliche Seite ansehen, Ergebnis per E-Mail). Einordnung als vorvertragliche Maßnahme tragfähig? Die Zusage „kostenlos, auch wenn daraus nichts wird“ und „innerhalb einer Woche“ ist verbindlich: wettbewerbsrechtlich unbedenklich?
+- [ ] **Telefonnummer** (neu): Die Nummer steht auf der Seite, im Footer und im Menü. Der Text zur Erreichbarkeit („späten Nachmittag und abends“, „Rückruf spätestens am nächsten Werktag“) ist eine Zusage. Eher „in der Regel“?
+
 **Browser-Speicher**
-- [ ] „Ruhige Ansicht“ speichert erst nach Klick einen Eintrag im Browser und stützt sich auf § 25 Abs. 2 Nr. 2 TDDDG (unbedingt erforderlich für den vom Nutzer gewünschten Dienst). Trägt diese Einordnung?
+- [ ] „Ruhige Ansicht“ speichert erst nach Klick einen Eintrag im Browser und stützt sich auf § 25 Abs. 2 Nr. 2 TDDDG (unbedingt erforderlich für den vom Nutzer gewünschten Dienst). Trägt diese Einordnung? Die Laufzeit steht jetzt im Text („bleibt gespeichert, bis Sie ihn löschen“): genügt das?
 - [ ] Opening-Animation merkt sich bewusst nicht, ob sie schon lief (kein Speichern ohne Handlung).
 
 **Allgemeiner Teil**
@@ -79,8 +111,8 @@ Noch nicht gebaut. Bitte das Konzept bewerten, bevor es gebaut wird (Blueprint A
 - [ ] **Antwortzeit:** „Antwort innerhalb von 2 Werktagen“ ist eine verbindliche Zusage. Haftungs- oder Irreführungsrisiko? Eher „in der Regel“?
 - [ ] **Werbeaussagen** („individuell, keine Standardvorlagen, keine Baukastensysteme“, „DSGVO-orientierte Umsetzung“, „schnelle Website“) belegbar und nicht irreführend (UWG)?
 - [ ] **Branchenseite Bäckerei** (`/branchenloesungen/baeckerei`, neu geschrieben, mit Checkliste und drei FAQ): Aussagen wie „Ein Redaktionssystem gehört zum Premium-Paket“, „Bildrechte klären wir vorher“ und der Hinweis auf geprüfte Allergenangaben sachlich und rechtlich unbedenklich? Die drei anderen Branchenseiten sind wörtlich aus den vorhandenen Beispielkonzepten übernommen.
-- [ ] **Werdegang** (Über mich): „gelernter Mechatroniker, heute IT-Systemtechniker“. Berufsbezeichnungen richtig verwendet?
-- [ ] **Porträtfoto (ruht):** Seit 11. Oktober 2026 ist „Über mich“ abgeschaltet (`SITE_FLAGS.ueberMich`), das Porträt liegt in `assets-parked/ueber-mich/` und ist nicht im Build. Die Datenschutzerklärung nennt kein Porträt. Erst beim Einschalten klären: Rechte beim Fotografen/Urheber (falls nicht Selbstaufnahme), Datenschutzerklärung und Metadaten des Bildes prüfen.
+- [ ] **Werdegang** (Über mich, Text von Niklas): „gelernter Mechatroniker“, „Betriebs- und Wirtschaftsinformatik“, „hauptberuflich in der IT-Systemtechnik“, „bilde mich zum Technischen Betriebswirt weiter“, „höchstens zwei Projekte gleichzeitig“. Berufsbezeichnungen richtig verwendet? Die Fallstudie 00 (`/projekte/np-webdesign`) nennt Messwerte mit Methode und sagt offen, dass es noch kein Kundenprojekt gibt: Aussagen wie „ohne Cookies“ und „ohne Fremdanfragen“ sind belegbar (`tools/check-site.cjs`).
+- [ ] **Porträtfoto (ruht):** „Über mich“ ist seit 13. November 2026 wieder auf der Startseite, aber ohne Bild (`SITE_FLAGS.portrait = false`). Das Porträt liegt in `assets-parked/ueber-mich/` und ist nicht im Build. Die Datenschutzerklärung nennt kein Porträt. Erst beim Einschalten klären: Rechte beim Fotografen/Urheber (falls nicht Selbstaufnahme), Datenschutzerklärung und Metadaten des Bildes prüfen.
 
 ## 7. Lizenzen Dritter
 
@@ -101,9 +133,9 @@ In `public/.htaccess` hinterlegt (noch nicht auf dem Server getestet): HTTPS erz
 
 ## 10. Offene Platzhalter und Entscheidungen vor dem Livegang
 
-- [ ] Speicherdauer Logfiles (Hostinger-Support fragen).
-- [ ] Markenrecherche der Studiennamen (Niklas).
-- [ ] Ergebnis dieser Prüfung einarbeiten und Datenschutzerklärung neu datieren.
+- [x] Speicherdauer Logfiles: bis zu 7 Tage (28. Dezember 2026).
+- [x] Registersuche der Studiennamen am 28. Dezember 2026: sichtbare Namen unauffällig (Bericht in den Projektdateien).
+- [x] Ergebnis der Prüfung vom 28. Dezember 2026 eingearbeitet, Datenschutzerklärung neu datiert.
 
 ## Fragen an den Prüfer (kurz)
 

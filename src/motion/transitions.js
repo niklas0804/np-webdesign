@@ -111,8 +111,11 @@ export async function initTransitions() {
     const fn = { bon, goldlinie, stempel, zierlinie, scheinwerfer, messkreise, messraster, wasser, npzeichen, nblende, piris }[variant];
     if (!(fn && fn(c))) {
       // Ohne Staffelstab: der Faden zeichnet eine Linie, dann wischt die neue Welt herein
-      tl.fromTo(thread, { scaleX: 0 }, { scaleX: 1, duration: 40, ease: 'power2.out' }, 100)
-        .fromTo(wipe, { yPercent: 100 }, { yPercent: 0, duration: 60, ease: 'power2.inOut' }, 100 + 20);
+      // Die Bühne wird schon sichtbar, während die alte Welt abzieht (0 … A): Linie und Wisch beginnen dort, nicht erst im freien Fenster.
+      // So steht nie eine leere Fläche in der Grundfarbe der alten Welt im Bild, auch bei kurzen Übergängen (13. November 2026).
+      const T = len();
+      tl.fromTo(thread, { scaleX: 0 }, { scaleX: 1, duration: c.A * 0.5 + T * 0.4, ease: 'power2.out' }, c.A * 0.4)
+        .fromTo(wipe, { yPercent: 100, y: 0 }, { yPercent: 0, y: 0, duration: c.A * 0.55 + T * 0.7, ease: 'power2.inOut' }, c.A * 0.45); // y: 0 hebt das CSS-translateY(100%) auf, sonst bliebe der Wisch außerhalb der Bühne
     }
     tl.set({}, {}, L());
   }
@@ -411,7 +414,7 @@ function wasser(c) {
  */
 const NS = 'http://www.w3.org/2000/svg';
 const NP_STRICHE = [ // Mittellinien im Koordinatensystem der Logo-Zeichnung (viewBox 0 1 107.4 92), Strichstärke siehe unten
-  { d: 'M7.15 56.28 L27.65 1.76', w: 6, final: '#E8601C' }, // Schrägstrich
+  { d: 'M7.15 56.28 L27.65 1.76', w: 6, final: '#CE5D17' }, // Schrägstrich
   { d: 'M50.17 49.9 V7.56', w: 5.4, final: 'currentColor' }, // N, linkes Bein
   { d: 'M50.4 9.2 L69.4 48.2', w: 5.6, final: 'currentColor' }, // N, Diagonale
   { d: 'M69.65 49.9 V7.56', w: 5.4, final: 'currentColor' }, // N, rechtes Bein
@@ -419,7 +422,7 @@ const NP_STRICHE = [ // Mittellinien im Koordinatensystem der Logo-Zeichnung (vi
   { d: 'M82.93 10.1 H93.8', w: 5.1, final: 'currentColor' }, // P, oben
   { d: 'M93.8 10.1 A10.1 10.1 0 0 1 93.8 30.3', w: 5.1, final: 'currentColor' }, // P, Bauch
   { d: 'M93.8 30.3 H82.93', w: 5.1, final: 'currentColor' }, // P, unten
-  { d: 'M0 70.5 H107.4', w: 5, final: '#E8601C' }, // Balken
+  { d: 'M0 70.5 H107.4', w: 5, final: '#CE5D17' }, // Balken
 ];
 function npzeichen(c) {
   const real = $('[data-f-logo] svg', c.toSec);

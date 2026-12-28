@@ -8,7 +8,7 @@ Der Quellcode liegt im Wurzelverzeichnis; die fertige Seite entsteht beim Bauen 
 ```bash
 npm install
 npm run dev        # Entwicklung
-npm run build      # erzeugt dist/ (nur Dateien, nichts Inline)
+npm run build      # erzeugt dist/ (nur Dateien, nichts Inline); am Ende die Platzhalter-Inventur (sichtbare [PLATZHALTER: …])
 npm run preview    # dist/ lokal ansehen
 
 # Datenschutz- und Qualitäts-Abnahme (Blueprint Q2 / T.4), braucht Playwright mit Chromium
@@ -27,10 +27,12 @@ npm run build && NODE_PATH=$(npm root -g) node scripts/render-previews.cjs
 | --- | --- |
 | `src/config/journey.js` | **Einzige Quelle** für Reihenfolge, Längen (vh), Paletten, Welten, Claim-Texte. Aktuelle Bauphase: `PHASE` |
 | `src/config/site.js` | Kontakt, Pakete und Preise (einzige Preisstelle), FAQ, Arbeitsweise, sichtbare Platzhalter |
-| `src/pages/` | `index.astro` (Startseite, vorläufig bis Teil C), `welten.astro` (Werkplan → Welten 01–09 → Finale), `leistungen`, Branchenseiten, `impressum`, `datenschutz`, 404 |
+| `src/pages/` | `index.astro` (Startseite „Maßarbeit“: Hero, Warum, Kunden-Test, Beispiele, Über mich, Zusammenarbeit, Kontakt mit Telefon und Rückruf, FAQ), `welten.astro` (Werkplan → Welten 01–09 → Finale), `leistungen` (je Paket Enthalten / Nicht enthalten / Danach, Zusatzleistungen, FAQ), `projekte/np-webdesign` (Fallstudie 00 mit Messwerten), Branchenseiten, `impressum`, `datenschutz`, `sitemap.xml.js` (Sitemap aus den Seiten erzeugt), 404 |
+| `src/config/site.js` | **Einzige Quelle** für Preise, Telefon (`SITE.phone`), Kapazität (`SITE.maxProjekte`), Fristen und Kosten (`SERVICE`), Pakete (`PACKAGES`), Zusatzleistungen, Schritte, FAQ und die Schalter `SITE_FLAGS` (`ueberMich`, `portrait`) |
+| `src/content/messwerte.js` | Messwerte der Fallstudie mit Datum und Methode (nur gemessene Zahlen) |
 | `src/pages/journey.css.js` | erzeugt `/journey.css` aus der Konfiguration (Längen, Paletten) |
 | `src/content/branchen.js` | Texte der Branchenseiten (aus den Beispielkonzepten Friseur & Barber, Handwerker, Beratung & Coaching), Vorlage `src/pages/branchenloesungen/[slug].astro` |
-| `src/components/` | Rahmen, Menü, Opening (Werkplan-Szene), Werkplan, Übergang, Finale, Kontakt, FAQ, Footer; vorläufig Kopf der Startseite, Warum, Arbeitsweise; abgeschaltet: Über mich |
+| `src/components/` | Rahmen, Menü, Opening (Werkplan-Szene), Werkplan, Übergang, Finale, Kontakt, FAQ, Footer; abgeschaltet: Über mich. Die Abschnitte der Startseite liegen in `src/home/` |
 | `src/motion/` | GSAP-Module: Grundgerüst/Modi, Rahmen, Opening (t00), Übergänge, Staffelstab-Technik (`baton.js`), Finale, Satz nach Maß, Menü |
 | `src/styles/` | Tokens, Grundstile, Rahmen, Opening, Sektionen, Unterseiten |
 | `public/mode-init.js` | setzt vor dem ersten Paint `data-js` und `data-mode` (`desktop`, `mobile`, `calm`) |
@@ -50,7 +52,7 @@ Ohne JavaScript und im Modus `calm` gibt es keine Pins: eine lange, ruhige Seite
 
 ## Welten
 
-Neun Welten (Stand Kurskorrektur 11. Oktober 2026: NP Labor entfällt, die Welten wohnen auf `/welten`). Jede Welt ist ein Modul unter `src/worlds/<nr>-<name>/` (Markup, CSS, Bewegung, Daten).
+Neun Welten gebaut, **fünf sichtbar** (Stand 23. November 2026: 02, 03, 04, 06, 07; ausgeblendet mit `built: false` in `src/config/journey.js`: 01 Halmberg, 05 Chromwerk, 08 Praxis am Weiher, 09 Gut Weidenstein; ihr Code bleibt, eine Welt kommt mit `built: true` zurück, die Branchenseite dazu mit ihr, und die Zeile in `public/.htaccess` entfällt). Anzeigenummern („01 / 05“) folgen der Position (`pos`), nicht der Kennung `nr`. Die Welten wohnen auf `/welten`. Jede Welt ist ein Modul unter `src/worlds/<nr>-<name>/` (Markup, CSS, Bewegung, Daten).
 Die Bewegungsmodule sind klein (1–3 KB) und werden beim Start in Dokumentreihenfolge geladen und eingerichtet (`src/motion/index.js`, `WORLD_MODULES`); es gibt genau einen `ScrollTrigger.refresh()`, nie mehr während des Scrollens.
 
 | Welt | Stand und Übergänge |
@@ -71,10 +73,10 @@ Das Finale (`src/components/Finale.astro`, `src/motion/finale.js`, `src/styles/f
 
 ## Stand (Teil B der Kurskorrektur vom 11. Oktober 2026)
 
-- `/welten`: Werkplan (4 × 3, Zentrum über zwei Spalten, zehnter Platz „Ihr Betrieb“) → Welten 01–09 mit Übergängen → Finale. Titel „Neun Welten · Studien von NP Webdesign“, indexiert, Sitemap.
+- `/welten`: Werkplan (4 × 2, Zentrum über zwei Spalten, sechster Platz „Ihr Betrieb“) → die fünf sichtbaren Welten mit Übergängen (02 → 03 Goldlinie, 03 → 04 Stempel, 04 → 06 Faden, 06 → 07 Messkreise, 07 → Finale einfach) → Finale. Titel „Neun Welten · Studien von NP Webdesign“, indexiert, Sitemap.
 - `/`: **vorläufige** Startseite (Kopf, Warum, Arbeitsweise, Kontakt, FAQ). Teil C ersetzt sie durch die neue Startseite.
 - Übergänge: Bühne unter den Welten, Staffelstab als Abbild eines echten Elements der alten Welt, Landung auf dem Gegenstück der neuen Welt (neun Übergänge, drei neu: Stempel → rote Linie, Messkreise mit Laser, Fenster → Werkplan).
-- Entfernt: NP Labor (Welt 10), Zwischenspiele auf `/welten`, Übergänge `ausziehen` und `rohbau`. „Über mich“ ist per Schalter in `src/config/site.js` aus, das Porträt liegt geparkt in `assets-parked/` und wird nicht ausgeliefert.
+- Entfernt: NP Labor (Welt 10), Zwischenspiele auf `/welten`, Übergänge `ausziehen` und `rohbau`. „Über mich“ ist seit 13. November 2026 wieder an (ohne Bild, bis `SITE_FLAGS.portrait` eingeschaltet wird); das Porträt liegt geparkt in `assets-parked/ueber-mich/` und wird nicht ausgeliefert.
 - Noch offen: Teil C (neue Startseite), Teil D (Abnahme, Übergabe), Einwilligungsbanner mit Matomo (erst nach rechtlicher Klärung), Prüfung von Impressum und Datenschutz durch eine fachkundige Stelle, 21 Fotos (`docs/fotoliste.md`).
 
 ## Rechtliche Prüfung
