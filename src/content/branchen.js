@@ -65,7 +65,7 @@ export const BRANCHEN = {
     ] },
     faq: [
       ['Braucht eine Bäckerei eine eigene Website, wenn es ein Google-Profil gibt?', 'Das Profil zeigt das Wichtigste, aber keine Handschrift. Die eigene Website ist der Ort, an dem Bilder, Backplan, Vorbestellung und die Geschichte des Betriebs so erscheinen, wie Sie es wollen. Und sie gehört Ihnen.'],
-      ['Kann ich Tagesangebote und Öffnungszeiten selbst ändern?', 'Das legen wir im Konzept fest. Für Inhalte, die sich oft ändern, planen wir von Anfang an einen einfachen Weg ein. Ein Redaktionssystem gehört zum Premium-Paket.'],
+      ['Kann ich Tagesangebote und Öffnungszeiten selbst ändern?', 'Ein Redaktionssystem gehört nicht zum Angebot. Sie schicken mir neue Angebote oder Zeiten, und ich pflege sie nach Absprache für Sie ein.'],
       ['Wie kommen die Fotos zustande?', 'Fotos sind das Herz einer Bäckerei-Seite. Ich erstelle vorab ein Bildkonzept und ein Briefing für das Fotografieren: Motive, Licht und Details wie Krume und Mehlstaub. Aufgenommen werden die Bilder von Ihnen oder einem Fotografen; die Bildrechte klären wir vorher.'],
     ],
     cta: { ...COMMON.cta, text: 'Gemeinsam entwickeln wir einen Webauftritt, der Ihr Handwerk sichtbar macht und die Vorbestellung leichter macht.', subject: 'Projektanfrage Bäckerei-Website', body: 'Hallo Niklas,\n\nich interessiere mich für eine Website für meine Bäckerei.\n\nMein Projekt:\n\nViele Grüße' },
@@ -242,7 +242,7 @@ export const BRANCHEN = {
     ] },
     faq: [
       ['Darf eine Kanzlei oder Steuerberatung mit solchen Aussagen werben?', 'Für Rechtsanwälte und Steuerberater gelten berufsrechtliche Grenzen für Werbung. Ich gestalte Struktur, Texte und Auftritt; ob eine Aussage zulässig ist, prüft der Betrieb mit seiner Kammer oder einer fachkundigen Stelle, bevor die Seite online geht.'],
-      ['Kann die Kanzlei Fachbeiträge selbst veröffentlichen?', 'Das legen wir im Konzept fest. Für Beiträge, die regelmäßig erscheinen, planen wir von Anfang an einen einfachen Weg ein. Ein Redaktionssystem gehört zum Premium-Paket.'],
+      ['Kann die Kanzlei Fachbeiträge selbst veröffentlichen?', 'Ein Redaktionssystem gehört nicht zum Angebot. Sie schicken mir neue Beiträge, und ich pflege sie nach Absprache für Sie ein.'],
       ['Warum kein Foto vom Team?', 'Ein gutes Teamfoto ist ein Gewinn, aber kein Muss. Es wird nur verwendet, wenn die abgebildeten Personen einwilligen und die Rechte geklärt sind. Bis dahin tragen Typografie, Texte und Architektur den Auftritt.'],
     ],
     cta: { ...COMMON.cta, text: 'Gemeinsam entwickeln wir einen Webauftritt, der Sorgfalt zeigt und passende Mandate anbahnt.', subject: 'Projektanfrage Kanzlei-Website', body: 'Hallo Niklas,\n\nich interessiere mich für eine Website für meine Kanzlei oder Steuerberatung.\n\nMein Projekt:\n\nViele Grüße' },
@@ -298,7 +298,7 @@ export const BRANCHEN = {
     faq: [
       ['Sind Bildstrecke und Regler nur Show?', 'Beides hat eine Aufgabe: Die Strecke zeigt Sorgfalt im Detail, der Regler beweist das Ergebnis. Wer Bewegung nicht mag, schaltet sie ab; dann stehen alle Bilder untereinander da.'],
       ['Brauche ich Studiofotos?', 'Für diesen Auftritt lohnen sie sich, denn die Bilder tragen die Aussage. Ich erstelle ein Briefing mit Motiven, Licht und Ausschnitt; aufgenommen wird von Ihnen oder einem Fotografen, die Bildrechte klären wir vorher.'],
-      ['Kann ich neue Projekte selbst einstellen?', 'Das legen wir im Konzept fest. Für Projekte, die regelmäßig dazukommen, planen wir von Anfang an einen einfachen Weg ein. Ein Redaktionssystem gehört zum Premium-Paket.'],
+      ['Kann ich neue Projekte selbst einstellen?', 'Ein Redaktionssystem gehört nicht zum Angebot. Sie schicken mir neue Projekte, und ich pflege sie nach Absprache für Sie ein.'],
     ],
     cta: { ...COMMON.cta, text: 'Gemeinsam entwickeln wir einen Webauftritt, der Ihr Handwerk in Bewegung zeigt und passende Restaurierungsprojekte anzieht.', subject: 'Projektanfrage Werkstatt-Website', body: 'Hallo Niklas,\n\nich interessiere mich für eine Website für meine Werkstatt.\n\nMein Projekt:\n\nViele Grüße' },
   },

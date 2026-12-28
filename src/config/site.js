@@ -63,7 +63,7 @@ const DANACH = [
 ];
 
 /**
- * Pakete (Preise unverändert, Festlegung 13. November 2026; Starter seit 28. Dezember 2026 ohne Formular). Jedes Paket in drei Blöcken: enthalten, nicht enthalten, danach.
+ * Pakete (Festlegung 13. November 2026, geändert am 28. Dezember 2026: Starter ohne Formular, Premium ab 5.000 € und ohne Redaktionssystem). Jedes Paket in drei Blöcken: enthalten, nicht enthalten, danach.
  * „Monatliches Reporting“ und „Prioritäts-Support“ sind gestrichen.
  */
 export const PACKAGES = [
@@ -77,8 +77,8 @@ export const PACKAGES = [
       'Ausführlichere Optimierung für Suchmaschinen, auf jeder Seite', 'Aufbau, der Besucher zur Anfrage führt', 'Datenschutzfreundlich umgesetzt (DSGVO-orientiert)', korr('professional')],
     nichtEnthalten: [NICHT_TEXTE, NICHT_FOTOS, NICHT_HOSTING, NICHT_BUCHUNG, NICHT_KORREKTUR],
     danach: DANACH },
-  { id: 'premium', name: 'Premium', price: '2.999 €', note: 'ab · individuell · Endpreis gem. §19 UStG',
-    enthalten: ['Individuelle Website nach Ihrem Bedarf', 'Eigene Funktionen und ein Redaktionssystem (CMS), mit dem Sie Inhalte selbst ändern',
+  { id: 'premium', name: 'Premium', price: '5.000 €', note: 'ab · individuell · Endpreis gem. §19 UStG',
+    enthalten: ['Individuelle Website nach Ihrem Bedarf', 'Eigene Funktionen, abgestimmt auf Ihren Betrieb',
       'Gezielt auf schnelle Ladezeiten optimiert', 'Terminanfrage per Formular', 'Online-Terminbuchung in Echtzeit: Ich binde einen Buchungsdienst ein',
       'Datenschutzfreundlich umgesetzt (DSGVO-orientiert)', korr('premium')],
     nichtEnthalten: [NICHT_TEXTE, NICHT_FOTOS, NICHT_HOSTING, `Laufende Gebühren des Buchungsdienstes: Sie zahlen sie an den Anbieter`, NICHT_KORREKTUR],
