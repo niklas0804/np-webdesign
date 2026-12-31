@@ -236,6 +236,6 @@ Der Rest aus Teil A bei 375 × 667 (13,6 σ im Bon beim schnellen Wischen) tritt
 - Klassenkollision in Welt 06: Die Kreise des Staffelstabs hießen `.w06-kreise` wie die Prozessliste der Welt. Die Liste wurde auf 150–210 px zusammengedrückt (3 px seitlicher Überlauf bei 320 px, vom check-site gefunden), und der Übergang suchte zuerst die Liste. Der Staffelstab heißt jetzt `.w06-messkreise`.
 - Die H1 von `/welten` lag im Werkplan, der nach dem Wegscrollen `inert` wurde; damit verschwand sie aus dem Accessibility-Tree (axe: `page-has-heading-one`). Jetzt werden nur Zellen und Statement `inert`.
 - Landmarken: Der Rahmen ist ein `<header>`, die Sprungmarken sind ein `<nav>`, die Anfrageleiste eine benannte Region.
-- Zwischenzustände von Welt 01 → Opening: Der Opening-Abschnitt ist 100 svh länger, damit zwischen Zelle und Welt 01 keine einfarbige Phase entsteht.
+- Zwischenzustände von Welt 01 → Opening: Der Opening-Abschnitt ist 100 svh länger, damit zwischen Zelle und Welt 01 keine einfarbige Phase entsteht. (Überholt am 31. Dezember 2026: Dadurch kam das Bild der ersten Welt zweimal. Die erste Welt liegt jetzt unter der Bühne und wird am Ende des Wachsens an derselben Stelle frei, siehe `opening.js`.)
 
 **Nicht erreicht oder nicht geprüft** (unverändert zu Abschnitt 8): echte Geräte, Lighthouse, Long Tasks > 50 ms. Alle Zahlen der Teile A und B sind Headless-Chromium. Die Zahlen aus Teil A wurden mit den damaligen, strengeren Leer-Schwellen gemessen und sind mit denen aus Teil B nicht eins zu eins vergleichbar.

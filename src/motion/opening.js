@@ -1,13 +1,16 @@
 /**
  * Einstieg von /welten (Blueprint D, Kurskorrektur 11. Oktober 2026): Der Werkplan steht von Anfang an. Er ruht kurz, dann wächst die Zelle
  * von Welt 01 auf Viewport-Größe (t00). Den Hero und die Expansion gibt es hier nicht mehr, sie gehören der Startseite.
+ * Die echte Welt liegt dabei schon verdeckt unter der Bühne. Am Ende zeigt die Zelle ein Abbild ihres ersten Blicks an genau derselben
+ * Stelle; dann verschwindet die Bühne und die Welt scrollt normal weiter (vorher schob sie sich mit demselben Bild noch einmal herein).
  * Gepinnte Szene, folgt dem Scrollen 1:1 (Scrub). Nur in den Modi desktop und mobile.
  */
 import { gsap, ScrollTrigger, $, $$, mode } from './base.js';
-import { setSection } from './rahmen.js';
 
 /** Mobil: oberer Versatz des Zellenausschnitts in Viewport-px, gleicher Wert wie in scripts/render-previews.cjs */
 const FOCUS_M = 120;
+/** Mobil: Größe der Aufnahme des Vorschaubilds (scripts/render-previews.cjs) */
+const SHOT_M = { w: 390, h: 844 };
 
 export function initOpening() {
   const sec = $('#opening');
@@ -34,6 +37,7 @@ export function initOpening() {
     });
   }
 
+  const world1 = document.getElementById($('[data-grow]', sec).dataset.anchor);
   const build = () => {
     // Zielgeometrie im Endzustand messen: Rahmen der Zelle 01, Startform der Wachstums-Maske (t00)
     gsap.set(grid, { clearProps: 'transform' });
@@ -44,7 +48,15 @@ export function initOpening() {
     const top = fr.top - sr.top + barH;
     const clip = `inset(${top}px ${sr.right - fr.right}px ${sr.bottom - fr.bottom}px ${fr.left - sr.left}px)`;
     // Mobil zeigt die Zelle den Streifen ab FOCUS_M (scripts/render-previews.cjs): die Ebene startet entsprechend nach oben versetzt
-    const focus = mode === 'mobile' ? FOCUS_M : 0;
+    // Der Kopf der Welt steht senkrecht mittig: Bei anderer Bildschirmhöhe rückt das Bild um die halbe Differenz, damit es sich mit dem Abbild deckt
+    let focus = 0;
+    if (mode === 'mobile') {
+      const k = sr.width / SHOT_M.w; const h = SHOT_M.h * k;
+      const kopf = [...world1.children].find((e) => e.offsetHeight > 0); // auf kleinen Handys höher als der Bildschirm
+      const dy = (Math.max(wp.offsetHeight, kopf ? kopf.offsetHeight : 0) - h) / 2;
+      gsap.set($('.grow-art img', stage), { height: h, top: dy, bottom: 'auto' });
+      focus = FOCUS_M * k + dy;
+    }
     const s = fr.width / sr.width;
     const art = { x: fr.left - sr.left, y: top - focus * s, s };
     return { clip, art };
@@ -56,13 +68,24 @@ export function initOpening() {
   const cell1 = $('.wp-cell', wp);
   const others = cells.filter((c) => c !== cell1);
   const rest = [centre, statement, ...others, $('.wp-caption', cell1)].filter(Boolean);
-  const world1 = document.getElementById($('[data-grow]', sec).dataset.anchor);
-  const H = () => stage.offsetHeight;
+  const H = () => wp.offsetHeight; // 100 svh; die Bühne selbst ist 100 lvh hoch
   const css = (name) => parseFloat(getComputedStyle(sec).getPropertyValue(name));
   const art = $('.grow-art', grow);
 
+  // Abbild des ersten Blicks, aufgenommen bevor die Weltmodule animieren: echter Satz in jeder Fenstergröße, anders als ein festes Bild
+  const welt = document.createElement('div');
+  welt.className = `${world1.className} grow-welt`;
+  welt.inert = true;
+  [...world1.children].filter((e) => e.offsetTop < stage.offsetHeight).forEach((e) => {
+    const k = e.cloneNode(true); // die Weltmodule suchen deshalb section.wNN, nicht dieses Abbild
+    [k, ...k.querySelectorAll('*')].forEach((n) => ['id', 'for', 'name', 'role', 'aria-live', 'aria-labelledby'].forEach((a) => n.removeAttribute(a)));
+    welt.append(k);
+  });
+  art.prepend(welt);
+  const bild = $('picture', art);
+
   gsap.set(grow, { autoAlpha: 0 });
-  let half = null;
+  const done = (on) => stage.classList.toggle('is-done', on);
   const tlB = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
@@ -73,13 +96,10 @@ export function initOpening() {
       invalidateOnRefresh: true,
       onRefreshInit: () => { g = build(); },
       onRefresh: () => { const p = tlB.progress(); tlB.progress(1, true).progress(p, true); },
-      onUpdate: (self) => {
-        if (self.progress > 0) setInert(true);
-        if (!self.isActive) return;
-        const second = self.progress > 0.5;
-        if (second !== half) { half = second; if (second) setSection(world1); else setSection(document.getElementById('opening')); }
-      },
-      onLeaveBack: () => { half = null; setInert(false); },
+      onUpdate: (self) => { if (self.progress > 0) setInert(true); },
+      onLeave: () => done(true),
+      onEnterBack: () => done(false),
+      onLeaveBack: () => setInert(false),
     },
   });
   // Die Zelle wächst als Maske von ihrer Form auf den ganzen Viewport, die übrigen Rahmen treten zurück
@@ -87,9 +107,14 @@ export function initOpening() {
   tlB.fromTo(grow, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.001, immediateRender: true }, 0)
      .fromTo(grow, { clipPath: () => g.clip }, { clipPath: 'inset(0px 0px 0px 0px)', duration: 0.8, ease: 'power2.inOut', immediateRender: false }, 0)
      .fromTo(art, { x: () => g.art.x, y: () => g.art.y, scale: () => g.art.s, transformOrigin: '0 0' }, { x: 0, y: 0, scale: 1, duration: 0.8, ease: 'power2.inOut', immediateRender: true }, 0)
+     // Das Vorschaubild der Zelle geht früh in das Abbild über
+     .fromTo(bild, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.25, immediateRender: true }, 0.05)
      .fromTo(rest, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3 }, 0)
      .fromTo($('.wp-bar', cell1), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.25 }, 0)
      .set({}, {}, 1);
+
+  // Tastatur: Bekommt etwas in der noch verdeckten Welt den Fokus, erst die Bühne freigeben (sonst läge der Fokus unsichtbar darunter)
+  world1.addEventListener('focusin', () => { const end = tlB.scrollTrigger.end; if (window.scrollY < end) window.scrollTo(0, Math.ceil(end) + 1); });
 
   // Koordinate am Cursor (nur Desktop, Maus)
   const coord = $('[data-wp-coord]');

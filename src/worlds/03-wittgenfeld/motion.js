@@ -7,7 +7,7 @@
 import { gsap, ScrollTrigger, $, $$, mode } from '../../motion/base.js';
 
 export function init() {
-  const root = $('.w03');
+  const root = $('section.w03');
   if (!root) return () => {};
   const cleanups = [];
   const animated = mode === 'desktop' || mode === 'mobile';

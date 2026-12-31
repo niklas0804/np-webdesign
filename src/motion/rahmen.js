@@ -41,11 +41,15 @@ function updateBar(sec) {
 
 export function initRahmen() {
   // Welt- und Abschnittswechsel: Zähler, Farbe, Anker
+  // Auf /welten liegt die erste Welt schon unter dem Werkplan: Dort wechselt der Zähler, wenn die Zelle halb gewachsen ist
+  const opening = mode === 'calm' ? null : $('#opening');
+  const first = opening?.nextElementSibling;
+  const half = () => `top ${(parseFloat(getComputedStyle(opening).getPropertyValue('--grow')) / 200) * $('[data-werkplan]', opening).offsetHeight}px`;
   $$('[data-section][data-counter]').forEach((sec) => {
     ScrollTrigger.create({
       trigger: sec,
-      start: 'top 55%',
-      end: 'bottom 55%',
+      start: first && sec === first ? half : 'top 55%',
+      ...(first && sec === opening ? { endTrigger: first, end: half } : { end: 'bottom 55%' }),
       onToggle: (self) => { if (self.isActive) setSection(sec); },
     });
   });

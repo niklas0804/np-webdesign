@@ -8,7 +8,7 @@ import { gsap, ScrollTrigger, $, $$, mode } from '../../motion/base.js';
 import { WARTE, pad, wartezeit } from './data.js';
 
 export function init() {
-  const root = $('.w02');
+  const root = $('section.w02');
   if (!root) return () => {};
   const cleanups = [];
   const animated = mode === 'desktop' || mode === 'mobile';
@@ -20,6 +20,9 @@ export function init() {
     const ctx = gsap.context(() => {
       // Mittelachse zeichnet sich mit dem Scrollen
       gsap.fromTo($('.w02-axis', root), { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: root, start: 'top 70%', end: 'bottom bottom', scrub: true } });
+
+      // Als erste Welt wächst Messingstuhl fertig aus dem Werkplan (opening.js): Dann steht der Kopf schon, ein zweiter Auftritt wäre doppelt
+      if (root.previousElementSibling?.id === 'opening') return;
 
       // Werkzeuge blenden ein
       const tools = $$('.w02-tool', root);

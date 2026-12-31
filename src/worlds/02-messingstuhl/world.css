@@ -18,6 +18,8 @@
   text-align: center;
   min-height: calc(var(--len) * 1svh);
 }
+/* Als erste Welt nach dem Werkplan: kein Abstand über dem Kopf (die Grundregel .world lädt später und setzte sonst 96 px darüber) */
+.opening + .w02, .grow-welt.w02 { padding-top: 0; }
 .w02 > * { max-width: 1100px; margin-inline: auto; position: relative; }
 .w02 :focus-visible { outline-color: var(--text); }
 .w02 .mono { font-family: var(--mono); }
