@@ -245,7 +245,13 @@ html[data-mode='desktop'] .wp-coord.is-on { opacity: 1; }
 
 /* t00 · Werkplan → Welt 01: Die Zelle wächst als Maske auf Viewport-Größe. Nur in den gepinnten Modi. */
 .grow { display: none; }
-html[data-mode='desktop'] .grow, html[data-mode='mobile'] .grow { display: block; position: absolute; inset: 0; background: var(--ground); visibility: hidden; pointer-events: none; }
+html[data-mode='desktop'] .grow, html[data-mode='mobile'] .grow { display: block; position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+/* Zwei ineinander liegende Fenster ersetzen clip-path: Das äußere schneidet rechts und unten ab, das innere links und oben. Beide werden nur
+   verschoben, die Ebene darin nur skaliert. Das übernimmt die Grafikkarte; clip-path zeichnet Safari bei jedem Bild komplett neu. */
+.grow-fenster { position: absolute; inset: 0; overflow: hidden; }
+.grow-fenster .grow-fenster { background: var(--ground); }
+html[data-mode='desktop'] :is(.grow-fenster, .grow-art), html[data-mode='mobile'] :is(.grow-fenster, .grow-art) { will-change: transform; }
+html[data-mode='desktop'] .opening :is(.wp-cell, .wp-center, .wp-statement, .grow picture), html[data-mode='mobile'] .opening :is(.wp-cell, .wp-center, .wp-statement, .grow picture) { will-change: opacity; }
 .grow-art {
   position: absolute; inset: 0;
   background:

@@ -17,7 +17,7 @@ export function initOpening() {
   const stage = $('[data-stage]');
   const wp = $('[data-werkplan]');
   /** Der Werkplan ist nach dem Wegscrollen nicht mehr bedienbar; die Hauptüberschrift (H1) bleibt für Hilfstechnik erhalten */
-  const setInert = (on) => wp.querySelectorAll('.wp-cells, .wp-statement').forEach((e) => { e.inert = on; });
+  const setInert = (on) => wp.querySelectorAll('.wp-cells, .wp-statement').forEach((e) => { if (e.inert !== on) e.inert = on; }); // nur bei Wechsel: jedes Setzen berechnet Stile neu
   if (!sec || !stage || !wp) return;
 
   const grid = $('.wp-grid', wp);
@@ -46,7 +46,7 @@ export function initOpening() {
     const fr = frameEl.getBoundingClientRect();
     const barH = $('.wp-bar', frameEl).getBoundingClientRect().height;
     const top = fr.top - sr.top + barH;
-    const clip = `inset(${top}px ${sr.right - fr.right}px ${sr.bottom - fr.bottom}px ${fr.left - sr.left}px)`;
+    const left = fr.left - sr.left; const right = sr.right - fr.right; const bottom = sr.bottom - fr.bottom; // Abstände der Zelle zum Bühnenrand
     // Mobil zeigt die Zelle den Streifen ab FOCUS_M (scripts/render-previews.cjs): die Ebene startet entsprechend nach oben versetzt
     // Der Kopf der Welt steht senkrecht mittig: Bei anderer Bildschirmhöhe rückt das Bild um die halbe Differenz, damit es sich mit dem Abbild deckt
     let focus = 0;
@@ -58,8 +58,8 @@ export function initOpening() {
       focus = FOCUS_M * k + dy;
     }
     const s = fr.width / sr.width;
-    const art = { x: fr.left - sr.left, y: top - focus * s, s };
-    return { clip, art };
+    // Jede Lage relativ zum umgebenden Fenster; alle laufen mit derselben Kurve auf 0, deshalb passen sie in jedem Zwischenbild zusammen
+    return { aussen: { x: -right, y: -bottom }, innen: { x: right + left, y: bottom + top }, art: { x: 0, y: -focus * s, s } };
   };
   let g = build();
 
@@ -71,6 +71,7 @@ export function initOpening() {
   const H = () => wp.offsetHeight; // 100 svh; die Bühne selbst ist 100 lvh hoch
   const css = (name) => parseFloat(getComputedStyle(sec).getPropertyValue(name));
   const art = $('.grow-art', grow);
+  const [aussen, innen] = $$('.grow-fenster', grow);
 
   // Abbild des ersten Blicks, aufgenommen bevor die Weltmodule animieren: echter Satz in jeder Fenstergröße, anders als ein festes Bild
   const welt = document.createElement('div');
@@ -102,11 +103,13 @@ export function initOpening() {
       onLeaveBack: () => setInert(false),
     },
   });
-  // Die Zelle wächst als Maske von ihrer Form auf den ganzen Viewport, die übrigen Rahmen treten zurück
+  // Die Zelle wächst als Ausschnitt von ihrer Form auf den ganzen Viewport, die übrigen Rahmen treten zurück. Nur transform und opacity.
+  const W = { duration: 0.92, ease: 'sine.inOut', immediateRender: true };
   // Vor dem Start der Szene bleibt die Ebene unsichtbar (autoAlpha 0 bei Zeit 0), danach deckt sie die Zelle exakt
   tlB.fromTo(grow, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.001, immediateRender: true }, 0)
-     .fromTo(grow, { clipPath: () => g.clip }, { clipPath: 'inset(0px 0px 0px 0px)', duration: 0.92, ease: 'sine.inOut', immediateRender: false }, 0)
-     .fromTo(art, { x: () => g.art.x, y: () => g.art.y, scale: () => g.art.s, transformOrigin: '0 0' }, { x: 0, y: 0, scale: 1, duration: 0.92, ease: 'sine.inOut', immediateRender: true }, 0)
+     .fromTo(aussen, { x: () => g.aussen.x, y: () => g.aussen.y }, { x: 0, y: 0, force3D: true, ...W }, 0)
+     .fromTo(innen, { x: () => g.innen.x, y: () => g.innen.y }, { x: 0, y: 0, force3D: true, ...W }, 0)
+     .fromTo(art, { x: () => g.art.x, y: () => g.art.y, scale: () => g.art.s, transformOrigin: '0 0' }, { x: 0, y: 0, scale: 1, force3D: true, ...W }, 0)
      // Das Vorschaubild der Zelle geht früh in das Abbild über
      .fromTo(bild, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.25, immediateRender: true }, 0.05)
      .fromTo(rest, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3 }, 0)

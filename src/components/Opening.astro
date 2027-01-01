@@ -9,15 +9,15 @@ import { builtWorlds } from '../config/journey.js';
 /** Die erste sichtbare Welt wächst (3.3); Bilder der Wachstumsebene: scripts/render-previews.cjs */
 const first = builtWorlds[0];
 ---
-<section id="opening" class="opening" data-section="opening" data-counter="Werkplan" data-ground="#F0EBE3" data-tone="light" aria-labelledby="werkplan-title">
+<section id="opening" class="opening" data-section="opening" data-counter="Werkplan" data-counter-short={`00 / ${String(builtWorlds.length).padStart(2, "0")}`} data-ground="#F0EBE3" data-tone="light" aria-labelledby="werkplan-title">
   <span id="werkplan" class="anchor"></span>
   <div class="stage" data-stage>
     <Werkplan />
 
     <!-- t00: Die erste Zelle wächst auf Viewport-Größe (Ausschnitt-Maske); nur Bühne, für Hilfstechnik verborgen -->
-    <div class="grow" data-world={first.nr} data-anchor={first.anchor} data-grow aria-hidden="true"><div class="grow-art"><picture>
+    <div class="grow" data-world={first.nr} data-anchor={first.anchor} data-grow aria-hidden="true"><div class="grow-fenster"><div class="grow-fenster"><div class="grow-art"><picture>
       <source media="not all and (min-width: 1024px) and (pointer: fine)" srcset={`/images/werkplan/welt-${first.nr}-grow-m.webp`}>
       <img src={`/images/werkplan/welt-${first.nr}-grow-d.webp`} width="1280" height="800" alt="" loading="lazy" decoding="async">
-    </picture></div></div>
+    </picture></div></div></div></div>
   </div>
 </section>
