@@ -155,7 +155,8 @@ export const journey = (() => {
   /** @type {any[]} */
   const seqAll = [
     // Werkplan-Szene: Der Werkplan steht von Anfang an (kein Hero, der gehört der Startseite), ruht kurz (plan) und t00 lässt die Zelle 01 wachsen (grow)
-    { id: 'opening', kind: 'opening', anchor: 'werkplan', expansion: { d: 0, m: 0 }, plan: { d: 10, m: 5 }, grow: { d: 50, m: 20 }, ground: MASTER.leinen, tone: 'light' },
+    // grow am 1. Januar 2027 verlängert (vorher d 50, m 20): Ein einziger Wisch übersprang das Wachsen, es wirkte wie ein Schnitt
+    { id: 'opening', kind: 'opening', anchor: 'werkplan', expansion: { d: 0, m: 0 }, plan: { d: 10, m: 5 }, grow: { d: 90, m: 80 }, ground: MASTER.leinen, tone: 'light' },
     { id: 'welt-01', kind: 'world', world: '01', d: 160, m: 140 },
     { id: 'welt-02', kind: 'world', world: '02', d: 140, m: 120 },
     { id: 'welt-03', kind: 'world', world: '03', d: 140, m: 120 },
