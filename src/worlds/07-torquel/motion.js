@@ -10,7 +10,7 @@ import { gsap, ScrollTrigger, $, $$, mode } from '../../motion/base.js';
 const fmt = (n, dec) => n.toLocaleString('de-DE', { minimumFractionDigits: dec, maximumFractionDigits: dec });
 
 export function init() {
-  const root = $('.w07');
+  const root = $('section.w07');
   if (!root) return () => {};
   const cleanups = [];
   const animated = mode === 'desktop' || mode === 'mobile';

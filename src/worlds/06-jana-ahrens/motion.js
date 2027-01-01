@@ -8,7 +8,7 @@ import { gsap, ScrollTrigger, $, $$, mode } from '../../motion/base.js';
 import { ERGEBNISSE } from './data.js';
 
 export function init() {
-  const root = $('.w06');
+  const root = $('section.w06');
   if (!root) return () => {};
   const cleanups = [];
   initFragen(root);

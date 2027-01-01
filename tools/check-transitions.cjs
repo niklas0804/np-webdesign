@@ -152,6 +152,7 @@ const PAGE_STATE = `() => {
   const shown = ce && getComputedStyle(ce.parentElement).display !== 'none' && getComputedStyle(ce).display !== 'none' ? ce : cs;
   document.querySelectorAll('[data-section][data-counter]').forEach((s) => {
     if (s.id === 'opening' || s.classList.contains('finale')) return; // Szenen mit eigener Übergabe (Zelle wächst in Welt 01, Finale wächst in den Kontakt)
+    if (s.previousElementSibling?.id === 'opening' && !document.querySelector('.stage')?.classList.contains('is-done')) return; // liegt noch verdeckt unter der Bühne des Werkplans
     const r = s.getBoundingClientRect();
     if (r.top <= vh * 0.55 && r.bottom > vh * 0.55 && r.top < vh * 0.47 && r.bottom > vh * 0.63) {
       const want = shown === ce ? s.dataset.counter : s.dataset.counterShort;

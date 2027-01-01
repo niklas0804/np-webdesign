@@ -208,16 +208,22 @@
 
 /* ===== Gepinnte Bühne (nur Modus desktop und mobile) ===== */
 html[data-mode='desktop'] .opening, html[data-mode='mobile'] .opening {
-  /* Die letzten 100 svh liegt Welt 01 über der Bühne (margin-top −100 svh): Sie deckt die Bühne von unten zu, wie bei den Übergängen */
-  height: calc((200 + var(--expansion) + var(--plan) + var(--grow)) * 1svh);
+  /* Die erste Welt liegt von Anfang an verdeckt unter der Bühne (margin-top −100 lvh) und steht am Ende des Wachsens genau dahinter:
+     Bühne weg, Welt da, gleiche Stelle. Sie schiebt sich nicht noch einmal mit demselben Bild von unten herein (31. Dezember 2026). */
+  height: calc((var(--expansion) + var(--plan) + var(--grow)) * 1svh + 100lvh);
+  pointer-events: none;
 }
+html[data-mode='desktop'] main > section.opening:not(.transition), html[data-mode='mobile'] main > section.opening:not(.transition) { z-index: 2; }
 html[data-mode='desktop'] .stage, html[data-mode='mobile'] .stage {
-  position: sticky; top: 0; height: 100svh; overflow: hidden;
+  position: sticky; top: 0; height: 100lvh; overflow: hidden; background: var(--leinen); pointer-events: auto;
 }
+html[data-mode] .stage.is-done, html[data-mode] .stage.is-done * { visibility: hidden !important; }
+/* Die Hauptüberschrift bleibt für Hilfstechnik erhalten */
+html[data-mode] .stage.is-done h1 { visibility: visible !important; }
 html[data-mode='desktop'] .anchor, html[data-mode='mobile'] .anchor { top: calc(var(--expansion) * 1svh); }
 html[data-mode='desktop'] .hero, html[data-mode='mobile'] .hero { position: absolute; inset: 0; height: auto; }
 html[data-mode='desktop'] .werkplan, html[data-mode='mobile'] .werkplan {
-  position: absolute; inset: 0; padding: calc(var(--frame-top) + var(--s4)) var(--gutter) var(--s9);
+  position: absolute; inset: 0 0 auto; height: 100svh; padding: calc(var(--frame-top) + var(--s4)) var(--gutter) var(--s9);
   display: grid; place-items: center; background: transparent;
 }
 /* Der Werkplan ist das erste Bild von /welten und steht ab dem ersten Paint (vorher bis zum Ende des Aufbaus unsichtbar:
@@ -249,7 +255,9 @@ html[data-mode='desktop'] .grow, html[data-mode='mobile'] .grow { display: block
     linear-gradient(var(--accent2) 0 0) 62% 16% / 30% 62% no-repeat,
     var(--ground);
 }
-.grow-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+.grow-art img { position: absolute; inset: 0; width: 100%; height: 100svh; object-fit: cover; object-position: 50% 0; display: block; }
+/* Abbild des ersten Blicks der Welt (opening.js): liegt unter dem Vorschaubild und deckt sich am Ende mit der echten Welt */
+.grow-art > .grow-welt { position: absolute; inset: 0; min-height: 0; margin: 0; overflow: hidden; }
 /* Ruhig und ohne JavaScript: der orange Faden trennt Werkplan und Welt 01 */
 .opening + .world { border-top: 1.5px solid var(--np-orange); }
-html[data-mode='desktop'] .opening + .world, html[data-mode='mobile'] .opening + .world { border-top: 0; margin-top: calc(-100 * 1svh); }
+html[data-mode='desktop'] .opening + .world, html[data-mode='mobile'] .opening + .world { border-top: 0; margin-top: -100lvh; scroll-margin-top: calc(var(--frame-top) * -1 - 1px); } /* Sprungziel: Ende des Wachsens, nicht mittendrin */
