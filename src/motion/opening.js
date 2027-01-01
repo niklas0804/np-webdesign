@@ -105,8 +105,8 @@ export function initOpening() {
   // Die Zelle wächst als Maske von ihrer Form auf den ganzen Viewport, die übrigen Rahmen treten zurück
   // Vor dem Start der Szene bleibt die Ebene unsichtbar (autoAlpha 0 bei Zeit 0), danach deckt sie die Zelle exakt
   tlB.fromTo(grow, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.001, immediateRender: true }, 0)
-     .fromTo(grow, { clipPath: () => g.clip }, { clipPath: 'inset(0px 0px 0px 0px)', duration: 0.8, ease: 'power2.inOut', immediateRender: false }, 0)
-     .fromTo(art, { x: () => g.art.x, y: () => g.art.y, scale: () => g.art.s, transformOrigin: '0 0' }, { x: 0, y: 0, scale: 1, duration: 0.8, ease: 'power2.inOut', immediateRender: true }, 0)
+     .fromTo(grow, { clipPath: () => g.clip }, { clipPath: 'inset(0px 0px 0px 0px)', duration: 0.92, ease: 'sine.inOut', immediateRender: false }, 0)
+     .fromTo(art, { x: () => g.art.x, y: () => g.art.y, scale: () => g.art.s, transformOrigin: '0 0' }, { x: 0, y: 0, scale: 1, duration: 0.92, ease: 'sine.inOut', immediateRender: true }, 0)
      // Das Vorschaubild der Zelle geht früh in das Abbild über
      .fromTo(bild, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.25, immediateRender: true }, 0.05)
      .fromTo(rest, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3 }, 0)
